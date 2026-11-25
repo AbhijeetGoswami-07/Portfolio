@@ -1,6 +1,5 @@
 import React from 'react';
 import HeroSection from './sections/HeroSection';
-import MarqueeSection from './sections/MarqueeSection';
 import AboutSection from './sections/AboutSection';
 import ServicesSection from './sections/ServicesSection';
 import ProjectsSection from './sections/ProjectsSection';
@@ -14,16 +13,13 @@ export const App: React.FC = () => {
       {/* 1. Hero Section with Abhijeet 3D Living Face */}
       <HeroSection />
 
-      {/* 2. Marquee Section */}
-      <MarqueeSection />
-
-      {/* 3. About Section with Stats */}
+      {/* 2. About Section with Stats */}
       <AboutSection />
 
-      {/* 4. Services Section with Technical Capabilities */}
+      {/* 3. Services Section with Technical Capabilities */}
       <ServicesSection />
 
-      {/* 5. Projects Section with CampusNet, NetSage-AI, Safar & Saloon */}
+      {/* 4. Projects Section with CampusNet, NetSage-AI, Safar & Saloon */}
       <ProjectsSection />
     </main>
   );
