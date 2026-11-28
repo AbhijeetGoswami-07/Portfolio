@@ -11,19 +11,19 @@ export const HeroSection: React.FC = () => {
       <Navbar />
 
       {/* 2. Hero Heading */}
-      <div className="w-full overflow-hidden mt-6 sm:mt-4 md:-mt-5 z-0 text-center flex items-center justify-center">
+      <div className="w-full overflow-hidden mt-6 sm:mt-4 md:-mt-5 z-0 text-center flex items-center justify-center px-4 sm:px-6 md:px-8">
         <FadeIn delay={0.15} y={40} className="w-full">
-          <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-[14vw] sm:text-[15vw] md:text-[16vw] lg:text-[17.5vw]">
+          <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-[11.2vw] sm:text-[11.6vw] md:text-[11.9vw] lg:text-[12.1vw]">
             Hi, i&apos;m Abhijeet
           </h1>
         </FadeIn>
       </div>
 
-      {/* 3. Hero Portrait: Centered absolutely with Magnet */}
+      {/* 3. Hero Portrait: Centered both vertically and horizontally with Magnet */}
       <FadeIn
         delay={0.6}
         y={30}
-        className="absolute left-1/2 -translate-x-1/2 z-10 w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0 pointer-events-auto"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-[320px] sm:w-[420px] md:w-[500px] lg:w-[580px] xl:w-[620px] max-w-[90vw] pointer-events-auto"
       >
         <Magnet
           padding={150}
