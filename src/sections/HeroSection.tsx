@@ -56,7 +56,7 @@ export const HeroSection: React.FC = () => {
           paperColor="#0C0C0C"
           contrast={1.3}
           brightness={0.12}
-          revealRadius={160}
+          revealRadius={180}
           linger={1.5}
           wander={true}
           clickBurst={true}
@@ -64,7 +64,44 @@ export const HeroSection: React.FC = () => {
         />
       </div>
 
-      {/* 3. Bottom Bar */}
+      {/* 3. Floating Left & Right Flank Content (Fills empty space on desktop) */}
+      <div className="absolute inset-0 pointer-events-none z-20 flex items-center justify-between px-6 md:px-12 lg:px-16 pt-20">
+        {/* Left Flank Info */}
+        <div className="hidden lg:flex flex-col gap-2.5 max-w-[280px] pointer-events-auto select-none">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-cyan-400">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+            <span>Data Science & AI</span>
+          </div>
+          <p className="text-xs sm:text-sm text-[#D7E2EA]/80 font-light leading-relaxed">
+            Engineering deterministic network AI, verified living radar platforms, and interactive creative tech.
+          </p>
+          <div className="flex items-center gap-2 text-[11px] font-mono text-[#D7E2EA]/50">
+            <span>📍 Pune, India</span>
+            <span>•</span>
+            <span>MITAOE &apos;27</span>
+          </div>
+        </div>
+
+        {/* Right Flank Info */}
+        <div className="hidden lg:flex flex-col items-end gap-2.5 text-right max-w-[280px] pointer-events-auto select-none">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#D7E2EA]/50">
+            Engineering Pillars
+          </span>
+          <div className="flex flex-col items-end gap-1.5">
+            <span className="text-xs font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#D7E2EA]/85 backdrop-blur-sm">
+              Deterministic Network AI
+            </span>
+            <span className="text-xs font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#D7E2EA]/85 backdrop-blur-sm">
+              Verified Full-Stack Radar
+            </span>
+            <span className="text-xs font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#D7E2EA]/85 backdrop-blur-sm">
+              Interactive 3D Web & Audio
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* 4. Bottom Bar */}
       <div className="w-full flex justify-between items-end px-6 md:px-10 pb-7 sm:pb-8 md:pb-10 z-20">
         <FadeIn delay={0.35} y={20}>
           <p className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px] text-[clamp(0.75rem,1.4vw,1.5rem)]">

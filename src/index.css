@@ -30,35 +30,35 @@ html, body, #root {
 .hero-halftone-wrap {
   position: absolute;
   left: 50%;
-  top: 54%;
+  top: 56%;
   transform: translate(-50%, -50%);
   z-index: 10;
-  width: 290px;
-  height: 440px;
+  width: min(340px, 85vw);
+  height: min(480px, 58vh);
   pointer-events: auto;
 }
 
 @media (min-width: 640px) {
   .hero-halftone-wrap {
-    width: 350px;
-    height: 500px;
+    width: min(440px, 80vw);
+    height: min(560px, 64vh);
     top: 58%;
-  }
-}
-
-@media (min-width: 768px) {
-  .hero-halftone-wrap {
-    width: 400px;
-    height: 540px;
-    top: 59%;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-halftone-wrap {
-    width: clamp(380px, 48vh, 460px);
-    height: clamp(500px, 62vh, 600px);
-    top: 59%;
+    width: min(540px, 50vw);
+    height: min(680px, 72vh);
+    top: 58%;
+  }
+}
+
+@media (min-width: 1400px) {
+  .hero-halftone-wrap {
+    width: 620px;
+    height: min(740px, 76vh);
+    top: 58%;
   }
 }
 
