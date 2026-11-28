@@ -30,7 +30,7 @@ html, body, #root {
 .hero-halftone-wrap {
   position: absolute;
   left: 50%;
-  top: 58%;
+  top: 54%;
   transform: translate(-50%, -50%);
   z-index: 10;
   width: 290px;
