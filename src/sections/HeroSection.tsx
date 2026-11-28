@@ -1,7 +1,7 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
 import ContactButton from '../components/ContactButton';
-import LivingPortrait from '../components/LivingPortrait';
+import HalftoneReveal from '../components/HalftoneReveal';
 import FadeIn from '../components/FadeIn';
 
 export const HeroSection: React.FC = () => {
@@ -21,10 +21,33 @@ export const HeroSection: React.FC = () => {
         </div>
       </div>
 
-      {/* 2. Hero Portrait: Centered Living Portrait with WebGL dough stretch, tilt & eye blinking */}
-      <FadeIn delay={0.6} y={30} className="contents">
-        <LivingPortrait />
-      </FadeIn>
+      {/* 2. Hero Portrait: Interactive Halftone Illustrated Portrait */}
+      <div className="hero-halftone-wrap">
+        <HalftoneReveal
+          src="./abhijeet_avatar.png"
+          fit="contain"
+          mode="mono"
+          shape="dot"
+          cellSize={6}
+          angle={45}
+          dotScale={1.15}
+          inkColor="#FFFFFF"
+          paperColor="#0C0C0C"
+          contrast={1.3}
+          brightness={0.12}
+          revealRadius={160}
+          linger={1.5}
+          wander={true}
+          clickBurst={true}
+          className="w-full h-full cursor-crosshair"
+        />
+
+        {/* Floating Interactive Pill */}
+        <div className="absolute -bottom-4 sm:-bottom-6 left-1/2 -translate-x-1/2 text-[10px] sm:text-xs uppercase tracking-widest text-[#D7E2EA]/60 flex items-center gap-1.5 pointer-events-none whitespace-nowrap select-none bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10 shadow-lg">
+          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+          <span>Interactive Portrait • Hover to reveal</span>
+        </div>
+      </div>
 
       {/* 3. Bottom Bar */}
       <div className="w-full flex justify-between items-end px-6 md:px-10 pb-7 sm:pb-8 md:pb-10 z-20">

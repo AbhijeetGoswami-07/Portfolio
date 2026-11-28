@@ -27,6 +27,41 @@ html, body, #root {
 }
 
 /* Hero portrait verbatim styles */
+.hero-halftone-wrap {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: 290px;
+  height: 440px;
+  pointer-events: auto;
+}
+
+@media (min-width: 640px) {
+  .hero-halftone-wrap {
+    width: 350px;
+    height: 500px;
+    top: 58%;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-halftone-wrap {
+    width: 400px;
+    height: 540px;
+    top: 59%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-halftone-wrap {
+    width: clamp(380px, 48vh, 460px);
+    height: clamp(500px, 62vh, 600px);
+    top: 59%;
+  }
+}
+
 .hero-portrait-wrap {
   position: absolute;
   left: 50%;
