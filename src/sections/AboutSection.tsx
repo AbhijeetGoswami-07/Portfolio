@@ -103,12 +103,6 @@ export const AboutSection: React.FC = () => {
                   className="w-full h-full cursor-crosshair"
                 />
 
-                {/* Glass badge indicator */}
-                <div className="absolute top-4 right-4 sm:top-5 sm:right-5 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-[10px] sm:text-xs uppercase tracking-widest text-[#D7E2EA]/80 pointer-events-none select-none flex items-center gap-1.5 z-20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                  <span>Halftone • Hover & Click</span>
-                </div>
-
                 {/* Name tag pill at bottom */}
                 <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 bg-black/75 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10 pointer-events-none select-none flex items-center justify-between z-20">
                   <div>

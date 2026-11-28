@@ -160,13 +160,6 @@ export const ProjectsSection: React.FC = () => {
 
         {/* Interactive 3D CardSwap Showcase */}
         <FadeIn delay={0.1} y={30} className="w-full flex flex-col items-center mb-20 sm:mb-28 md:mb-36">
-          <div className="inline-flex items-center gap-2 mb-6 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-[#D7E2EA]/70 select-none">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-            <span className="font-mono uppercase tracking-wider text-[11px] text-cyan-300">
-              Interactive 3D Deck • Drag, fling, or click to swap
-            </span>
-          </div>
-
           <div className={`w-full max-w-6xl ${cardConfig.containerH} relative flex items-center justify-center`}>
             <CardSwap
               key={`${cardConfig.width}-${cardConfig.height}`}

@@ -62,12 +62,6 @@ export const HeroSection: React.FC = () => {
           clickBurst={true}
           className="w-full h-full cursor-crosshair"
         />
-
-        {/* Floating Interactive Pill */}
-        <div className="absolute -bottom-4 sm:-bottom-6 left-1/2 -translate-x-1/2 text-[10px] sm:text-xs uppercase tracking-widest text-[#D7E2EA]/60 flex items-center gap-1.5 pointer-events-none whitespace-nowrap select-none bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10 shadow-lg">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-          <span>Interactive Portrait • Hover to reveal</span>
-        </div>
       </div>
 
       {/* 3. Bottom Bar */}
