@@ -1,7 +1,7 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
 import ContactButton from '../components/ContactButton';
-import Magnet from '../components/Magnet';
+import LivingPortrait from '../components/LivingPortrait';
 import FadeIn from '../components/FadeIn';
 
 export const HeroSection: React.FC = () => {
@@ -19,25 +19,10 @@ export const HeroSection: React.FC = () => {
         </FadeIn>
       </div>
 
-      {/* 3. Hero Portrait: Dead-center both vertically and horizontally */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 pt-6 sm:pt-10">
-        <FadeIn delay={0.6} y={30} className="pointer-events-auto flex items-center justify-center">
-          <Magnet
-            padding={150}
-            strength={3}
-            activeTransition="transform 0.3s ease-out"
-            inactiveTransition="transform 0.6s ease-in-out"
-            className="w-[340px] sm:w-[440px] md:w-[520px] lg:w-[600px] xl:w-[660px] max-w-[88vw] flex items-center justify-center"
-          >
-            <img
-              src="./abhijeet.png"
-              alt="Abhijeet Goswami"
-              draggable={false}
-              className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_25px_50px_rgba(0,0,0,0.95)]"
-            />
-          </Magnet>
-        </FadeIn>
-      </div>
+      {/* 3. Hero Portrait: Centered Living Portrait with WebGL dough stretch, tilt & eye blinking */}
+      <FadeIn delay={0.6} y={30} className="contents">
+        <LivingPortrait />
+      </FadeIn>
 
       {/* 4. Bottom Bar */}
       <div className="w-full flex justify-between items-end px-6 md:px-10 pb-7 sm:pb-8 md:pb-10 z-20">
