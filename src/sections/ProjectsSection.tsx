@@ -39,7 +39,7 @@ const SWAP_CARDS = [
       'Evidence-backed enterprise network diagnostic assistant. Validates 10 deterministic protocol checkers (OSPF, VLAN, ARP, ACL) with real-time Cisco CLI parsing.',
     techStack: ['Python', 'FastAPI', 'Cisco CLI', 'Deterministic AI', 'NetworkX'],
     link: 'https://github.com/AbhijeetGoswami-07/NetSage-AI',
-    image: './projects/netsage_3.png',
+    image: './projects/netsage_home.png',
   },
   {
     number: '03',
