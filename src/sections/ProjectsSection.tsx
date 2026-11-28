@@ -37,7 +37,7 @@ const SWAP_CARDS = [
     tagline: 'Verified student living & accommodation radar',
     techStack: 'React • Node.js • Supabase • Leaflet',
     link: 'https://github.com/AbhijeetGoswami-07/CampusNet',
-    image: './projects/campusnet_3.png',
+    image: './projects/campusnet_home.png',
   },
   {
     number: '02',
