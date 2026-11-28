@@ -29,6 +29,16 @@ const SWAP_CARDS = [
     techStack: ['React', 'Node.js', 'Supabase', 'Leaflet Map', 'Tailwind'],
     link: 'https://github.com/AbhijeetGoswami-07/CampusNet',
     image: './projects/campusnet_home.png',
+    // 01 -> Cyan (#22d3ee) matching 93.6% in stats
+    color: '#22d3ee',
+    titleColor: 'text-cyan-400',
+    taglineColor: 'text-cyan-300',
+    badgeText: 'text-cyan-400',
+    badgeBg: 'bg-cyan-500/10',
+    badgeBorder: 'border-cyan-500/25',
+    activeTabClass: 'bg-cyan-500/15 border-cyan-400 text-cyan-300 shadow-[0_0_12px_rgba(34,211,238,0.25)]',
+    ambientGlow: 'bg-cyan-500/15',
+    dotColor: 'bg-cyan-400',
   },
   {
     number: '02',
@@ -40,6 +50,16 @@ const SWAP_CARDS = [
     techStack: ['Python', 'FastAPI', 'Cisco CLI', 'Deterministic AI', 'NetworkX'],
     link: 'https://github.com/AbhijeetGoswami-07/NetSage-AI',
     image: './projects/netsage_home.png',
+    // 02 -> Purple (#c084fc) matching 82.5% in stats
+    color: '#c084fc',
+    titleColor: 'text-purple-400',
+    taglineColor: 'text-purple-300',
+    badgeText: 'text-purple-400',
+    badgeBg: 'bg-purple-500/10',
+    badgeBorder: 'border-purple-500/25',
+    activeTabClass: 'bg-purple-500/15 border-purple-400 text-purple-300 shadow-[0_0_12px_rgba(192,132,252,0.25)]',
+    ambientGlow: 'bg-purple-500/15',
+    dotColor: 'bg-purple-400',
   },
   {
     number: '03',
@@ -51,6 +71,16 @@ const SWAP_CARDS = [
     techStack: ['React', 'Web Audio API', 'HTML5 Canvas', '60 FPS Physics'],
     link: 'https://github.com/AbhijeetGoswami-07/Safar-And-Saloon',
     image: './projects/safar_3.png',
+    // 03 -> Pink (#f472b6) matching 282+ in stats
+    color: '#f472b6',
+    titleColor: 'text-pink-400',
+    taglineColor: 'text-pink-300',
+    badgeText: 'text-pink-400',
+    badgeBg: 'bg-pink-500/10',
+    badgeBorder: 'border-pink-500/25',
+    activeTabClass: 'bg-pink-500/15 border-pink-400 text-pink-300 shadow-[0_0_12px_rgba(244,114,182,0.25)]',
+    ambientGlow: 'bg-pink-500/15',
+    dotColor: 'bg-pink-400',
   },
   {
     number: '04',
@@ -62,6 +92,16 @@ const SWAP_CARDS = [
     techStack: ['TypeScript', 'React', 'Supabase', 'AI Diagnostics', 'Eco Engine'],
     link: 'https://github.com/AbhijeetGoswami-07/ReUseHub',
     image: './projects/reusehub_1.png',
+    // 04 -> Emerald (#34d399) matching 5+ in stats
+    color: '#34d399',
+    titleColor: 'text-emerald-400',
+    taglineColor: 'text-emerald-300',
+    badgeText: 'text-emerald-400',
+    badgeBg: 'bg-emerald-500/10',
+    badgeBorder: 'border-emerald-500/25',
+    activeTabClass: 'bg-emerald-500/15 border-emerald-400 text-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.25)]',
+    ambientGlow: 'bg-emerald-500/15',
+    dotColor: 'bg-emerald-400',
   },
 ];
 
@@ -173,13 +213,13 @@ export const ProjectsSection: React.FC = () => {
             {/* Active Project Details Card */}
             <FadeIn delay={0.1} y={20} className="w-full">
               <div className="w-full flex flex-col items-start bg-white/[0.03] border border-white/10 rounded-3xl p-5 sm:p-6 backdrop-blur-md relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-                {/* Subtle cyan ambient blur */}
-                <div className="absolute top-0 right-0 w-44 h-44 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
+                {/* Dynamic project ambient glow */}
+                <div className={`absolute top-0 right-0 w-48 h-48 ${activeProject.ambientGlow} rounded-full blur-3xl pointer-events-none -mr-16 -mt-16 transition-colors duration-500`} />
 
                 {/* Top Badge & Timing Indicator */}
                 <div className="flex items-center justify-between w-full mb-3">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                    <span className={`text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full ${activeProject.badgeBg} ${activeProject.badgeText} border ${activeProject.badgeBorder} transition-colors duration-300`}>
                       {activeProject.category}
                     </span>
                     <span className="text-xs font-mono text-[#94a3b8] font-semibold">
@@ -188,23 +228,23 @@ export const ProjectsSection: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#94a3b8]/70 select-none">
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                    <span className={`w-1.5 h-1.5 rounded-full ${activeProject.dotColor} animate-pulse transition-colors duration-300`} />
                     <span>Auto 7s</span>
                   </div>
                 </div>
 
-                {/* Active Project Title (blended with website font color) */}
-                <h3 className="font-kanit font-black uppercase text-2xl sm:text-3xl md:text-4xl text-[#D7E2EA] tracking-tight leading-tight mb-1.5">
+                {/* Active Project Title (dynamic font color from 1st image: Cyan, Purple, Pink, Emerald) */}
+                <h3 className={`font-kanit font-black uppercase text-2xl sm:text-3xl md:text-4xl ${activeProject.titleColor} tracking-tight leading-tight mb-1.5 transition-colors duration-300`}>
                   {activeProject.name}
                 </h3>
 
                 {/* Tagline */}
-                <p className="font-kanit font-medium text-xs sm:text-sm text-cyan-400/90 tracking-wide mb-3">
+                <p className={`font-kanit font-medium text-xs sm:text-sm ${activeProject.taglineColor} tracking-wide mb-3 transition-colors duration-300`}>
                   {activeProject.tagline}
                 </p>
 
-                {/* Full Detailed Description (blended font color matching website opacity-60/70) */}
-                <p className="font-kanit font-light text-xs sm:text-sm text-[#D7E2EA]/70 leading-relaxed mb-5">
+                {/* Full Detailed Description */}
+                <p className="font-kanit font-light text-xs sm:text-sm text-[#D7E2EA]/80 leading-relaxed mb-5">
                   {activeProject.description}
                 </p>
 
@@ -222,15 +262,22 @@ export const ProjectsSection: React.FC = () => {
 
                 {/* Actions & Navigation Controls */}
                 <div className="flex flex-wrap items-center justify-between gap-3 w-full pt-4 border-t border-white/10">
+                  {/* View Project Button (ContactButton gradient & animation from 2nd image) */}
                   <a
                     href={activeProject.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 hover:from-cyan-500/30 hover:to-purple-500/30 text-[#D7E2EA] hover:text-white font-medium text-xs sm:text-sm border border-cyan-500/30 hover:border-cyan-400 transition-all shadow-[0_0_20px_rgba(34,211,238,0.12)] group"
+                    className="contact-btn group relative inline-flex items-center justify-center gap-2 rounded-full text-white font-medium uppercase tracking-widest transition-transform duration-300 hover:scale-105 active:scale-95 px-6 py-2.5 sm:px-7 sm:py-3 text-xs sm:text-sm cursor-pointer select-none"
+                    style={{
+                      background: 'linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%)',
+                      boxShadow: '0px 4px 14px rgba(181, 1, 167, 0.35), inset 2px 2px 8px #7721B1',
+                      outline: '2px solid white',
+                      outlineOffset: '-2px',
+                    }}
                   >
                     <span>View Project</span>
                     <svg
-                      className="w-4 h-4 text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                      className="w-4 h-4 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -280,7 +327,7 @@ export const ProjectsSection: React.FC = () => {
                         onClick={() => cardSwapRef.current?.goTo(idx)}
                         className={`px-2 py-1.5 rounded-xl border text-left transition-all ${
                           isActive
-                            ? 'bg-cyan-500/15 border-cyan-400 text-[#D7E2EA] shadow-[0_0_12px_rgba(34,211,238,0.2)]'
+                            ? card.activeTabClass
                             : 'bg-white/[0.02] border-white/5 text-[#D7E2EA]/50 hover:bg-white/5 hover:text-[#D7E2EA]/85'
                         }`}
                       >
@@ -319,7 +366,7 @@ export const ProjectsSection: React.FC = () => {
                         {/* Card Top bar */}
                         <div className="flex items-center justify-between pb-2.5 border-b border-white/5">
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                            <span className={`text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${card.badgeBg} ${card.badgeText} border ${card.badgeBorder}`}>
                               {card.category}
                             </span>
                             <span className="text-xs text-white/50 font-mono font-semibold">{card.number}</span>
@@ -329,7 +376,13 @@ export const ProjectsSection: React.FC = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="flex items-center gap-1.5 text-xs font-medium text-white/80 hover:text-white transition-colors bg-white/5 hover:bg-white/15 px-3 py-1 rounded-full border border-white/10"
+                            className="group relative inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-white uppercase tracking-wider px-3.5 py-1 rounded-full transition-transform duration-300 hover:scale-105 active:scale-95 select-none"
+                            style={{
+                              background: 'linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%)',
+                              boxShadow: '0px 2px 8px rgba(181, 1, 167, 0.3), inset 1px 1px 4px #7721B1',
+                              outline: '1.5px solid white',
+                              outlineOffset: '-1.5px',
+                            }}
                           >
                             <span>View Project</span>
                             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -356,7 +409,7 @@ export const ProjectsSection: React.FC = () => {
                             <h4 className={`font-bold text-white ${cardConfig.titleSize} tracking-tight drop-shadow-md`}>
                               {card.name}
                             </h4>
-                            <p className={`${cardConfig.taglineSize} text-cyan-300 font-medium line-clamp-1 drop-shadow-sm`}>
+                            <p className={`${cardConfig.taglineSize} ${card.taglineColor} font-medium line-clamp-1 drop-shadow-sm`}>
                               {card.tagline}
                             </p>
                           </div>
@@ -374,7 +427,7 @@ export const ProjectsSection: React.FC = () => {
                               </span>
                             ))}
                           </div>
-                          <span className="flex-shrink-0 flex items-center gap-1 text-xs text-cyan-400 font-medium">
+                          <span className={`flex-shrink-0 flex items-center gap-1 text-xs ${card.titleColor} font-medium`}>
                             <span>Swap</span> ↔
                           </span>
                         </div>
