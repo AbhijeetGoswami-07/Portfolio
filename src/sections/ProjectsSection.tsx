@@ -66,6 +66,9 @@ const SWAP_CARDS = [
 ];
 
 export const ProjectsSection: React.FC = () => {
+  const [activeIndex, setActiveIndex] = React.useState<number>(0);
+  const cardSwapRef = React.useRef<{ next: () => void; prev: () => void; goTo: (idx: number) => void } | null>(null);
+
   const [viewportWidth, setViewportWidth] = React.useState<number>(
     typeof window !== 'undefined' ? window.innerWidth : 1440
   );
@@ -76,18 +79,20 @@ export const ProjectsSection: React.FC = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  const activeProject = SWAP_CARDS[activeIndex] || SWAP_CARDS[0];
+
   const cardConfig = React.useMemo(() => {
     if (viewportWidth < 640) {
       // Mobile (e.g. 375px)
       return {
-        width: 325,
-        height: 420,
-        cardDistance: 32,
-        verticalDistance: 44,
-        depth: 65,
+        width: 320,
+        height: 410,
+        cardDistance: 30,
+        verticalDistance: 40,
+        depth: 62,
         skewAmount: 4,
-        containerH: 'h-[500px]',
-        imgH: 'h-[145px]',
+        containerH: 'h-[480px]',
+        imgH: 'h-[160px]',
         titleSize: 'text-base',
         taglineSize: 'text-[11px]',
         descSize: 'text-[11px]',
@@ -95,52 +100,52 @@ export const ProjectsSection: React.FC = () => {
       };
     }
     if (viewportWidth < 1024) {
-      // Tablet / small laptop (640px - 1023px)
+      // Tablet (640px - 1023px)
       return {
-        width: 520,
-        height: 420,
-        cardDistance: 46,
-        verticalDistance: 54,
-        depth: 80,
+        width: 480,
+        height: 410,
+        cardDistance: 42,
+        verticalDistance: 48,
+        depth: 76,
         skewAmount: 5,
-        containerH: 'h-[580px]',
-        imgH: 'h-[190px]',
+        containerH: 'h-[530px]',
+        imgH: 'h-[195px]',
         titleSize: 'text-lg',
         taglineSize: 'text-xs',
         descSize: 'text-xs',
         pillSize: 'text-[10px]',
       };
     }
-    if (viewportWidth < 1400) {
-      // Standard Desktop (1024px - 1399px)
+    if (viewportWidth < 1360) {
+      // Standard Desktop (1024px - 1359px)
       return {
-        width: 680,
-        height: 480,
-        cardDistance: 60,
-        verticalDistance: 66,
-        depth: 92,
-        skewAmount: 6,
-        containerH: 'h-[660px]',
-        imgH: 'h-[235px]',
-        titleSize: 'text-2xl',
+        width: 480,
+        height: 410,
+        cardDistance: 44,
+        verticalDistance: 50,
+        depth: 78,
+        skewAmount: 5,
+        containerH: 'h-[540px]',
+        imgH: 'h-[200px]',
+        titleSize: 'text-xl',
         taglineSize: 'text-xs sm:text-sm',
-        descSize: 'text-[13px]',
-        pillSize: 'text-[11px]',
+        descSize: 'text-[12.5px]',
+        pillSize: 'text-[10.5px]',
       };
     }
-    // Wide Desktop (>= 1400px - matching large screens)
+    // Wide Desktop (>= 1360px)
     return {
-      width: 760,
-      height: 520,
-      cardDistance: 68,
-      verticalDistance: 72,
-      depth: 96,
-      skewAmount: 6,
-      containerH: 'h-[720px]',
-      imgH: 'h-[265px]',
-      titleSize: 'text-2xl sm:text-3xl',
+      width: 560,
+      height: 440,
+      cardDistance: 48,
+      verticalDistance: 54,
+      depth: 82,
+      skewAmount: 5,
+      containerH: 'h-[580px]',
+      imgH: 'h-[225px]',
+      titleSize: 'text-2xl',
       taglineSize: 'text-sm',
-      descSize: 'text-sm',
+      descSize: 'text-[13px]',
       pillSize: 'text-xs',
     };
   }, [viewportWidth]);
@@ -150,101 +155,237 @@ export const ProjectsSection: React.FC = () => {
       id="projects"
       className="relative w-full bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 z-10 px-4 sm:px-6 md:px-10 pt-20 pb-32"
     >
-      <div className="max-w-6xl mx-auto flex flex-col items-center">
-        {/* Section Heading: "Project" */}
-        <FadeIn delay={0} y={40} className="w-full text-center mb-8 sm:mb-12">
-          <h2 className="hero-heading font-black uppercase leading-none tracking-tight text-[clamp(3rem,12vw,160px)]">
-            Project
-          </h2>
-        </FadeIn>
+      <div className="max-w-7xl mx-auto flex flex-col items-center">
+        {/* 2-Column Responsive Layout: Left Project Details & Title, Right 3D CardSwap */}
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center mb-16 sm:mb-24">
+          {/* Left Column (5 cols on lg/xl): Project Title, Active Details & Controls */}
+          <div className="lg:col-span-5 flex flex-col items-start text-left w-full">
+            {/* Section Heading */}
+            <FadeIn delay={0} y={30} className="w-full mb-4 sm:mb-6">
+              <span className="text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-2 block font-mono">
+                Featured Engineering • 04 Projects
+              </span>
+              <h2 className="hero-heading font-black uppercase leading-none tracking-tight text-[clamp(2.5rem,6vw,84px)] text-[#D7E2EA] select-none">
+                Project
+              </h2>
+            </FadeIn>
 
-        {/* Interactive 3D CardSwap Showcase */}
-        <FadeIn delay={0.1} y={30} className="w-full flex flex-col items-center mb-20 sm:mb-28 md:mb-36">
-          <div className={`w-full max-w-6xl ${cardConfig.containerH} relative flex items-center justify-center`}>
-            <CardSwap
-              key={`${cardConfig.width}-${cardConfig.height}`}
-              width={cardConfig.width}
-              height={cardConfig.height}
-              cardDistance={cardConfig.cardDistance}
-              verticalDistance={cardConfig.verticalDistance}
-              depth={cardConfig.depth}
-              skewAmount={cardConfig.skewAmount}
-              delay={4500}
-              pauseOnHover={true}
-              draggable={true}
-              theme="dark"
-            >
-              {SWAP_CARDS.map((card) => (
-                <Card key={card.name}>
-                  <div className="w-full h-full p-5 sm:p-6 flex flex-col justify-between bg-[#14131A] text-[#f4f4f5] select-none border border-white/10 rounded-[inherit] overflow-hidden shadow-2xl">
-                    {/* Card Top bar */}
-                    <div className="flex items-center justify-between pb-3 border-b border-white/5">
-                      <div className="flex items-center gap-2.5">
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                          {card.category}
-                        </span>
-                        <span className="text-sm text-white/50 font-mono font-semibold">{card.number}</span>
-                      </div>
-                      <a
-                        href={card.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-white/80 hover:text-white transition-colors bg-white/5 hover:bg-white/15 px-3.5 py-1.5 rounded-full border border-white/10"
-                      >
-                        <span>View Project</span>
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                      </a>
-                    </div>
+            {/* Active Project Details Card */}
+            <FadeIn delay={0.1} y={20} className="w-full">
+              <div className="w-full flex flex-col items-start bg-white/[0.03] border border-white/10 rounded-3xl p-5 sm:p-7 backdrop-blur-md relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+                {/* Subtle cyan ambient blur */}
+                <div className="absolute top-0 right-0 w-44 h-44 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
 
-                    {/* Project Image Mockup */}
-                    <div className={`relative w-full ${cardConfig.imgH} my-3 rounded-xl overflow-hidden border border-white/10 bg-black/60 flex-shrink-0`}>
-                      <img
-                        src={card.image}
-                        alt={card.name}
-                        className="w-full h-full object-cover pointer-events-none select-none transition-transform duration-700 hover:scale-105"
-                        draggable={false}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
-                      <div className="absolute bottom-3 left-4 right-4 text-left">
-                        <h4 className={`font-bold text-white ${cardConfig.titleSize} tracking-tight drop-shadow-md`}>
-                          {card.name}
-                        </h4>
-                        <p className={`${cardConfig.taglineSize} text-cyan-300 font-medium line-clamp-1 drop-shadow-sm`}>
-                          {card.tagline}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Project Description */}
-                    <p className={`${cardConfig.descSize} text-[#D7E2EA]/85 leading-relaxed text-left my-2 font-light`}>
-                      {card.description}
-                    </p>
-
-                    {/* Card Footer: Tech Badges + Drag Hint */}
-                    <div className="flex items-center justify-between gap-3 pt-3 border-t border-white/5 mt-auto">
-                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 overflow-hidden">
-                        {card.techStack.map((tech) => (
-                          <span
-                            key={tech}
-                            className={`${cardConfig.pillSize} font-mono px-2.5 py-1 rounded-md bg-white/5 text-white/75 border border-white/10 whitespace-nowrap`}
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                      <span className="flex-shrink-0 flex items-center gap-1.5 text-xs text-cyan-400 font-medium">
-                        <span>Swap</span> ↔
-                      </span>
-                    </div>
+                {/* Top Badge & Timing Indicator */}
+                <div className="flex items-center justify-between w-full mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                      {activeProject.category}
+                    </span>
+                    <span className="text-xs font-mono text-[#94a3b8] font-semibold">
+                      {activeProject.number} / 04
+                    </span>
                   </div>
-                </Card>
-              ))}
-            </CardSwap>
+
+                  <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#94a3b8]/70 select-none">
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                    <span>Auto 7s</span>
+                  </div>
+                </div>
+
+                {/* Active Project Title */}
+                <h3 className="font-kanit font-black uppercase text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-tight mb-1.5">
+                  {activeProject.name}
+                </h3>
+
+                {/* Tagline */}
+                <p className="font-kanit font-medium text-xs sm:text-sm text-cyan-300 tracking-wide mb-3">
+                  {activeProject.tagline}
+                </p>
+
+                {/* Full Detailed Description (No hidden text / no line-clamp) */}
+                <p className="font-kanit font-light text-xs sm:text-sm text-[#D7E2EA]/90 leading-relaxed mb-5">
+                  {activeProject.description}
+                </p>
+
+                {/* Tech Stack Pills */}
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-6">
+                  {activeProject.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-[11px] sm:text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-[#D7E2EA]/85 border border-white/10 whitespace-nowrap"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Actions & Navigation Controls */}
+                <div className="flex flex-wrap items-center justify-between gap-3 w-full pt-4 border-t border-white/10">
+                  <a
+                    href={activeProject.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 hover:from-cyan-500/30 hover:to-purple-500/30 text-white font-medium text-xs sm:text-sm border border-cyan-500/30 hover:border-cyan-400 transition-all shadow-[0_0_20px_rgba(34,211,238,0.12)] group"
+                  >
+                    <span>View Project</span>
+                    <svg
+                      className="w-4 h-4 text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                      />
+                    </svg>
+                  </a>
+
+                  {/* Prev / Next Arrows */}
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => cardSwapRef.current?.prev()}
+                      aria-label="Previous Project"
+                      className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-white flex items-center justify-center transition-colors hover:text-cyan-400 active:scale-95"
+                    >
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => cardSwapRef.current?.next()}
+                      aria-label="Next Project"
+                      className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-white flex items-center justify-center transition-colors hover:text-cyan-400 active:scale-95"
+                    >
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Direct Project Selectors */}
+                <div className="grid grid-cols-4 gap-2 w-full mt-4 pt-3 border-t border-white/5">
+                  {SWAP_CARDS.map((card, idx) => {
+                    const isActive = activeIndex === idx;
+                    return (
+                      <button
+                        key={card.name}
+                        type="button"
+                        onClick={() => cardSwapRef.current?.goTo(idx)}
+                        className={`px-2 py-1.5 rounded-xl border text-left transition-all ${
+                          isActive
+                            ? 'bg-cyan-500/15 border-cyan-400 text-white shadow-[0_0_12px_rgba(34,211,238,0.2)]'
+                            : 'bg-white/[0.02] border-white/5 text-white/50 hover:bg-white/5 hover:text-white/80'
+                        }`}
+                      >
+                        <div className="font-mono text-[10px] font-bold block">{card.number}</div>
+                        <div className="font-kanit text-[11px] truncate font-medium">{card.name}</div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </FadeIn>
           </div>
-        </FadeIn>
+
+          {/* Right Column (7 cols on lg/xl): 3D CardSwap Showcase */}
+          <div className="lg:col-span-7 flex items-center justify-center relative w-full">
+            <FadeIn delay={0.15} y={30} className="w-full flex items-center justify-center">
+              <div className={`w-full ${cardConfig.containerH} relative flex items-center justify-center`}>
+                <CardSwap
+                  ref={cardSwapRef}
+                  key={`${cardConfig.width}-${cardConfig.height}`}
+                  width={cardConfig.width}
+                  height={cardConfig.height}
+                  cardDistance={cardConfig.cardDistance}
+                  verticalDistance={cardConfig.verticalDistance}
+                  depth={cardConfig.depth}
+                  skewAmount={cardConfig.skewAmount}
+                  delay={7500}
+                  pauseOnHover={true}
+                  draggable={true}
+                  theme="dark"
+                  onChange={(idx) => setActiveIndex(idx)}
+                >
+                  {SWAP_CARDS.map((card) => (
+                    <Card key={card.name}>
+                      <div className="w-full h-full p-4 sm:p-5 flex flex-col justify-between bg-[#14131A] text-[#f4f4f5] select-none border border-white/10 rounded-[inherit] overflow-hidden shadow-2xl">
+                        {/* Card Top bar */}
+                        <div className="flex items-center justify-between pb-2.5 border-b border-white/5">
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                              {card.category}
+                            </span>
+                            <span className="text-xs text-white/50 font-mono font-semibold">{card.number}</span>
+                          </div>
+                          <a
+                            href={card.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="flex items-center gap-1.5 text-xs font-medium text-white/80 hover:text-white transition-colors bg-white/5 hover:bg-white/15 px-3 py-1 rounded-full border border-white/10"
+                          >
+                            <span>View Project</span>
+                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                              />
+                            </svg>
+                          </a>
+                        </div>
+
+                        {/* Project Image Mockup */}
+                        <div className={`relative w-full ${cardConfig.imgH} my-2.5 rounded-xl overflow-hidden border border-white/10 bg-black/60 flex-shrink-0`}>
+                          <img
+                            src={card.image}
+                            alt={card.name}
+                            className="w-full h-full object-cover pointer-events-none select-none transition-transform duration-700 hover:scale-105"
+                            draggable={false}
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
+                          <div className="absolute bottom-2.5 left-3.5 right-3.5 text-left">
+                            <h4 className={`font-bold text-white ${cardConfig.titleSize} tracking-tight drop-shadow-md`}>
+                              {card.name}
+                            </h4>
+                            <p className={`${cardConfig.taglineSize} text-cyan-300 font-medium line-clamp-1 drop-shadow-sm`}>
+                              {card.tagline}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Card Footer: Tech Badges + Swap Hint */}
+                        <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-white/5 mt-auto">
+                          <div className="flex flex-wrap items-center gap-1.5 overflow-hidden">
+                            {card.techStack.map((tech) => (
+                              <span
+                                key={tech}
+                                className={`${cardConfig.pillSize} font-mono px-2 py-0.5 rounded-md bg-white/5 text-white/75 border border-white/10 whitespace-nowrap`}
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                          <span className="flex-shrink-0 flex items-center gap-1 text-xs text-cyan-400 font-medium">
+                            <span>Swap</span> ↔
+                          </span>
+                        </div>
+                      </div>
+                    </Card>
+                  ))}
+                </CardSwap>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
 
         {/* More Projects Section */}
         <div className="w-full max-w-5xl mt-16 sm:mt-24 pt-8 flex flex-col items-center">

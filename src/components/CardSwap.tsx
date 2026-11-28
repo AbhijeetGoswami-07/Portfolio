@@ -216,7 +216,8 @@ const CardSwap = forwardRef(
       ref,
       () => ({
         next: () => apiRef.current?.next(),
-        prev: () => apiRef.current?.prev()
+        prev: () => apiRef.current?.prev(),
+        goTo: (targetIndex) => apiRef.current?.goTo(targetIndex)
       }),
       []
     );
@@ -659,6 +660,11 @@ const CardSwap = forwardRef(
       apiRef.current = {
         next: () => shift(1),
         prev: () => shift(-1),
+        goTo: targetIndex => {
+          const current = state.order[0];
+          const diff = (targetIndex - current + count) % count;
+          if (diff > 0) goTo(diff);
+        },
         refresh: () => {
           const s = settingsRef.current;
           deck.forEach(card => {
