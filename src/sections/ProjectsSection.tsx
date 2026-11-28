@@ -18,7 +18,29 @@ const MORE_PROJECTS: MoreProjectItem[] = [
   },
 ];
 
-const SWAP_CARDS = [
+interface SwapCardItem {
+  number: string;
+  name: string;
+  category: string;
+  tagline: string;
+  description: string;
+  techStack: string[];
+  link: string;
+  image: string;
+  color: string;
+  titleGradient: string;
+  titleColor: string;
+  taglineColor: string;
+  badgeText: string;
+  badgeBg: string;
+  badgeBorder: string;
+  activeTabClass: string;
+  ambientGlow: string;
+  dotColor: string;
+  buttonStyle: React.CSSProperties;
+}
+
+const SWAP_CARDS: SwapCardItem[] = [
   {
     number: '01',
     name: 'CampusNet',
@@ -29,16 +51,23 @@ const SWAP_CARDS = [
     techStack: ['React', 'Node.js', 'Supabase', 'Leaflet Map', 'Tailwind'],
     link: 'https://github.com/AbhijeetGoswami-07/CampusNet',
     image: './projects/campusnet_home.png',
-    // 01 -> Cyan (#22d3ee) matching 93.6% in stats
-    color: '#22d3ee',
-    titleColor: 'text-cyan-400',
-    taglineColor: 'text-cyan-300',
-    badgeText: 'text-cyan-400',
-    badgeBg: 'bg-cyan-500/10',
-    badgeBorder: 'border-cyan-500/25',
-    activeTabClass: 'bg-cyan-500/15 border-cyan-400 text-cyan-300 shadow-[0_0_12px_rgba(34,211,238,0.25)]',
-    ambientGlow: 'bg-cyan-500/15',
-    dotColor: 'bg-cyan-400',
+    // 01 -> Sunset Orange & Amber mix (warm vibrant tech)
+    color: '#f97316',
+    titleGradient: 'bg-gradient-to-r from-orange-400 via-amber-300 to-rose-400 bg-clip-text text-transparent',
+    titleColor: 'text-orange-400',
+    taglineColor: 'text-amber-200/90',
+    badgeText: 'text-orange-400',
+    badgeBg: 'bg-orange-500/10',
+    badgeBorder: 'border-orange-500/25',
+    activeTabClass: 'bg-orange-500/15 border-orange-400 text-orange-300 shadow-[0_0_12px_rgba(249,115,22,0.25)]',
+    ambientGlow: 'bg-orange-500/15',
+    dotColor: 'bg-orange-400',
+    buttonStyle: {
+      background: 'linear-gradient(123deg, #240a02 7%, #c2410c 35%, #ea580c 68%, #f59e0b 100%)',
+      boxShadow: '0px 4px 14px rgba(234, 88, 12, 0.4), inset 2px 2px 8px #f97316',
+      outline: '2px solid white',
+      outlineOffset: '-2px',
+    },
   },
   {
     number: '02',
@@ -50,8 +79,9 @@ const SWAP_CARDS = [
     techStack: ['Python', 'FastAPI', 'Cisco CLI', 'Deterministic AI', 'NetworkX'],
     link: 'https://github.com/AbhijeetGoswami-07/NetSage-AI',
     image: './projects/netsage_home.png',
-    // 02 -> Purple (#c084fc) matching 82.5% in stats
+    // 02 -> Purple (#c084fc) matching operations center
     color: '#c084fc',
+    titleGradient: 'bg-gradient-to-r from-purple-300 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent',
     titleColor: 'text-purple-400',
     taglineColor: 'text-purple-300',
     badgeText: 'text-purple-400',
@@ -60,6 +90,12 @@ const SWAP_CARDS = [
     activeTabClass: 'bg-purple-500/15 border-purple-400 text-purple-300 shadow-[0_0_12px_rgba(192,132,252,0.25)]',
     ambientGlow: 'bg-purple-500/15',
     dotColor: 'bg-purple-400',
+    buttonStyle: {
+      background: 'linear-gradient(123deg, #140224 7%, #6b21a8 37%, #9333ea 72%, #c084fc 100%)',
+      boxShadow: '0px 4px 14px rgba(168, 85, 247, 0.4), inset 2px 2px 8px #9333ea',
+      outline: '2px solid white',
+      outlineOffset: '-2px',
+    },
   },
   {
     number: '03',
@@ -71,16 +107,23 @@ const SWAP_CARDS = [
     techStack: ['React', 'Web Audio API', 'HTML5 Canvas', '60 FPS Physics'],
     link: 'https://github.com/AbhijeetGoswami-07/Safar-And-Saloon',
     image: './projects/safar_3.png',
-    // 03 -> Pink (#f472b6) matching 282+ in stats
-    color: '#f472b6',
-    titleColor: 'text-pink-400',
-    taglineColor: 'text-pink-300',
-    badgeText: 'text-pink-400',
-    badgeBg: 'bg-pink-500/10',
-    badgeBorder: 'border-pink-500/25',
-    activeTabClass: 'bg-pink-500/15 border-pink-400 text-pink-300 shadow-[0_0_12px_rgba(244,114,182,0.25)]',
-    ambientGlow: 'bg-pink-500/15',
-    dotColor: 'bg-pink-400',
+    // 03 -> Dark Espresso (warm roasted crema & caramel bronze)
+    color: '#d4a373',
+    titleGradient: 'bg-gradient-to-r from-[#fae1cd] via-[#d4a373] to-[#99582a] bg-clip-text text-transparent',
+    titleColor: 'text-[#d4a373]',
+    taglineColor: 'text-[#e6ccb2]',
+    badgeText: 'text-[#d4a373]',
+    badgeBg: 'bg-[#3a1e0f]/35',
+    badgeBorder: 'border-[#8c5228]/40',
+    activeTabClass: 'bg-[#3a1e0f]/45 border-[#d4a373] text-[#e6ccb2] shadow-[0_0_12px_rgba(212,163,115,0.25)]',
+    ambientGlow: 'bg-[#6a3a1d]/20',
+    dotColor: 'bg-[#d4a373]',
+    buttonStyle: {
+      background: 'linear-gradient(123deg, #170b05 7%, #3a1e0f 37%, #6a3a1d 72%, #b67d4e 100%)',
+      boxShadow: '0px 4px 14px rgba(182, 125, 78, 0.35), inset 2px 2px 8px #6a3a1d',
+      outline: '2px solid white',
+      outlineOffset: '-2px',
+    },
   },
   {
     number: '04',
@@ -92,16 +135,23 @@ const SWAP_CARDS = [
     techStack: ['TypeScript', 'React', 'Supabase', 'AI Diagnostics', 'Eco Engine'],
     link: 'https://github.com/AbhijeetGoswami-07/ReUseHub',
     image: './projects/reusehub_1.png',
-    // 04 -> Emerald (#34d399) matching 5+ in stats
+    // 04 -> Dark Forest Green (deep pine & radiant emerald)
     color: '#34d399',
+    titleGradient: 'bg-gradient-to-r from-emerald-200 via-emerald-400 to-green-600 bg-clip-text text-transparent',
     titleColor: 'text-emerald-400',
     taglineColor: 'text-emerald-300',
     badgeText: 'text-emerald-400',
-    badgeBg: 'bg-emerald-500/10',
-    badgeBorder: 'border-emerald-500/25',
-    activeTabClass: 'bg-emerald-500/15 border-emerald-400 text-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.25)]',
-    ambientGlow: 'bg-emerald-500/15',
+    badgeBg: 'bg-[#092e15]/40',
+    badgeBorder: 'border-emerald-600/40',
+    activeTabClass: 'bg-[#092e15]/50 border-emerald-400 text-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.25)]',
+    ambientGlow: 'bg-emerald-950/40',
     dotColor: 'bg-emerald-400',
+    buttonStyle: {
+      background: 'linear-gradient(123deg, #021408 7%, #092e15 37%, #14532d 72%, #22c55e 100%)',
+      boxShadow: '0px 4px 14px rgba(34, 197, 94, 0.35), inset 2px 2px 8px #14532d',
+      outline: '2px solid white',
+      outlineOffset: '-2px',
+    },
   },
 ];
 
@@ -233,8 +283,8 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Active Project Title (dynamic font color from 1st image: Cyan, Purple, Pink, Emerald) */}
-                <h3 className={`font-kanit font-black uppercase text-2xl sm:text-3xl md:text-4xl ${activeProject.titleColor} tracking-tight leading-tight mb-1.5 transition-colors duration-300`}>
+                {/* Active Project Title (dynamic font color and rich gradient) */}
+                <h3 className={`font-kanit font-black uppercase text-2xl sm:text-3xl md:text-4xl ${activeProject.titleGradient || activeProject.titleColor} tracking-tight leading-tight mb-1.5 transition-colors duration-300`}>
                   {activeProject.name}
                 </h3>
 
@@ -262,18 +312,13 @@ export const ProjectsSection: React.FC = () => {
 
                 {/* Actions & Navigation Controls */}
                 <div className="flex flex-wrap items-center justify-between gap-3 w-full pt-4 border-t border-white/10">
-                  {/* View Project Button (ContactButton gradient & animation from 2nd image) */}
+                  {/* View Project Button (adapted to active project color while matching ContactButton art style) */}
                   <a
                     href={activeProject.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="contact-btn group relative inline-flex items-center justify-center gap-2 rounded-full text-white font-medium uppercase tracking-widest transition-transform duration-300 hover:scale-105 active:scale-95 px-6 py-2.5 sm:px-7 sm:py-3 text-xs sm:text-sm cursor-pointer select-none"
-                    style={{
-                      background: 'linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%)',
-                      boxShadow: '0px 4px 14px rgba(181, 1, 167, 0.35), inset 2px 2px 8px #7721B1',
-                      outline: '2px solid white',
-                      outlineOffset: '-2px',
-                    }}
+                    className="contact-btn group relative inline-flex items-center justify-center gap-2 rounded-full text-white font-medium uppercase tracking-widest transition-all duration-300 hover:scale-105 active:scale-95 px-6 py-2.5 sm:px-7 sm:py-3 text-xs sm:text-sm cursor-pointer select-none"
+                    style={activeProject.buttonStyle}
                   >
                     <span>View Project</span>
                     <svg
@@ -383,7 +428,7 @@ export const ProjectsSection: React.FC = () => {
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
                           <div className="absolute bottom-2.5 left-3.5 right-3.5 text-left">
-                            <h4 className={`font-bold text-white ${cardConfig.titleSize} tracking-tight drop-shadow-md`}>
+                            <h4 className={`font-bold ${card.titleColor} ${cardConfig.titleSize} tracking-tight drop-shadow-md`}>
                               {card.name}
                             </h4>
                             <p className={`${cardConfig.taglineSize} ${card.taglineColor} font-medium line-clamp-1 drop-shadow-sm`}>
