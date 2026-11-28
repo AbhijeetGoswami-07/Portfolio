@@ -51,6 +51,17 @@ const PROJECTS: ProjectCardData[] = [
     col1_img2: './projects/safar_2.png',
     col2_img: './projects/safar_3.png',
   },
+  {
+    number: '04',
+    name: 'ReUseHub',
+    category: 'Sustainable AI',
+    link: 'https://github.com/AbhijeetGoswami-07/ReUseHub',
+    description:
+      'A zero-waste circular economy & upcycling platform featuring AI product material diagnostics, 5 waste prevention pathways (Reuse, Repair, Upcycle, Donate, Recycle), interactive DIY blueprints, a community marketplace, and real-time ecological impact metrics.',
+    col1_img1: './projects/reusehub_2.png',
+    col1_img2: './projects/reusehub_3.png',
+    col2_img: './projects/reusehub_1.png',
+  },
 ];
 
 interface MoreProjectItem {
@@ -60,12 +71,6 @@ interface MoreProjectItem {
 }
 
 const MORE_PROJECTS: MoreProjectItem[] = [
-  {
-    name: 'ReUseHub',
-    description:
-      'A zero-waste upcycling platform with AI product diagnostics, DIY blueprints, a second-hand marketplace and impact tracking, built with React, TypeScript and Supabase.',
-    link: 'https://github.com/AbhijeetGoswami-07/ReUseHub',
-  },
   {
     name: 'Personal Finance Dashboard',
     description:
@@ -119,7 +124,7 @@ const SWAP_CARDS = [
     tagline: 'Zero-waste upcycling diagnostics & blueprint marketplace',
     techStack: 'TypeScript • React • Supabase • AI Diagnostics',
     link: 'https://github.com/AbhijeetGoswami-07/ReUseHub',
-    image: './projects/campusnet_1.png',
+    image: './projects/reusehub_1.png',
   },
 ];
 
@@ -211,7 +216,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, totalCards })
               cellSize={6}
               angle={45}
               inkColor="#D7E2EA"
-              accentColor={index === 0 ? '#38bdf8' : index === 1 ? '#a855f7' : '#f43f5e'}
+              accentColor={index === 0 ? '#38bdf8' : index === 1 ? '#a855f7' : index === 2 ? '#f43f5e' : '#10b981'}
               paperColor="#0C0C0C"
               revealRadius={160}
               wander={true}
