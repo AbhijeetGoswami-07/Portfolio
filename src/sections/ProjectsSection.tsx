@@ -120,13 +120,13 @@ export const ProjectsSection: React.FC = () => {
       // Standard Desktop (1024px - 1359px)
       return {
         width: 480,
-        height: 410,
-        cardDistance: 44,
-        verticalDistance: 50,
-        depth: 78,
+        height: 400,
+        cardDistance: 42,
+        verticalDistance: 48,
+        depth: 76,
         skewAmount: 5,
-        containerH: 'h-[540px]',
-        imgH: 'h-[200px]',
+        containerH: 'h-[510px]',
+        imgH: 'h-[190px]',
         titleSize: 'text-xl',
         taglineSize: 'text-xs sm:text-sm',
         descSize: 'text-[12.5px]',
@@ -135,14 +135,14 @@ export const ProjectsSection: React.FC = () => {
     }
     // Wide Desktop (>= 1360px)
     return {
-      width: 560,
-      height: 440,
-      cardDistance: 48,
-      verticalDistance: 54,
-      depth: 82,
+      width: 550,
+      height: 430,
+      cardDistance: 46,
+      verticalDistance: 52,
+      depth: 80,
       skewAmount: 5,
-      containerH: 'h-[580px]',
-      imgH: 'h-[225px]',
+      containerH: 'h-[540px]',
+      imgH: 'h-[215px]',
       titleSize: 'text-2xl',
       taglineSize: 'text-sm',
       descSize: 'text-[13px]',
@@ -153,26 +153,26 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className="relative w-full bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 z-10 px-4 sm:px-6 md:px-10 pt-20 pb-32"
+      className="relative w-full bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 z-10 px-4 sm:px-6 md:px-10 pt-6 sm:pt-8 lg:pt-10 pb-32"
     >
       <div className="max-w-7xl mx-auto flex flex-col items-center">
         {/* 2-Column Responsive Layout: Left Project Details & Title, Right 3D CardSwap */}
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center mb-16 sm:mb-24">
           {/* Left Column (5 cols on lg/xl): Project Title, Active Details & Controls */}
           <div className="lg:col-span-5 flex flex-col items-start text-left w-full">
-            {/* Section Heading */}
-            <FadeIn delay={0} y={30} className="w-full mb-4 sm:mb-6">
-              <span className="text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-2 block font-mono">
+            {/* Section Heading positioned closer to top */}
+            <FadeIn delay={0} y={20} className="w-full mb-3 sm:mb-3.5">
+              <span className="text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-1 block font-mono">
                 Featured Engineering • 04 Projects
               </span>
-              <h2 className="hero-heading font-black uppercase leading-none tracking-tight text-[clamp(2.5rem,6vw,84px)] text-[#D7E2EA] select-none">
+              <h2 className="hero-heading font-black uppercase leading-none tracking-tight text-[clamp(2.5rem,5.5vw,76px)] text-[#D7E2EA] select-none">
                 Project
               </h2>
             </FadeIn>
 
             {/* Active Project Details Card */}
             <FadeIn delay={0.1} y={20} className="w-full">
-              <div className="w-full flex flex-col items-start bg-white/[0.03] border border-white/10 rounded-3xl p-5 sm:p-7 backdrop-blur-md relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+              <div className="w-full flex flex-col items-start bg-white/[0.03] border border-white/10 rounded-3xl p-5 sm:p-6 backdrop-blur-md relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
                 {/* Subtle cyan ambient blur */}
                 <div className="absolute top-0 right-0 w-44 h-44 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
 
@@ -193,18 +193,18 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Active Project Title */}
-                <h3 className="font-kanit font-black uppercase text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-tight mb-1.5">
+                {/* Active Project Title (blended with website font color) */}
+                <h3 className="font-kanit font-black uppercase text-2xl sm:text-3xl md:text-4xl text-[#D7E2EA] tracking-tight leading-tight mb-1.5">
                   {activeProject.name}
                 </h3>
 
                 {/* Tagline */}
-                <p className="font-kanit font-medium text-xs sm:text-sm text-cyan-300 tracking-wide mb-3">
+                <p className="font-kanit font-medium text-xs sm:text-sm text-cyan-400/90 tracking-wide mb-3">
                   {activeProject.tagline}
                 </p>
 
-                {/* Full Detailed Description (No hidden text / no line-clamp) */}
-                <p className="font-kanit font-light text-xs sm:text-sm text-[#D7E2EA]/90 leading-relaxed mb-5">
+                {/* Full Detailed Description (blended font color matching website opacity-60/70) */}
+                <p className="font-kanit font-light text-xs sm:text-sm text-[#D7E2EA]/70 leading-relaxed mb-5">
                   {activeProject.description}
                 </p>
 
@@ -213,7 +213,7 @@ export const ProjectsSection: React.FC = () => {
                   {activeProject.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="text-[11px] sm:text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-[#D7E2EA]/85 border border-white/10 whitespace-nowrap"
+                      className="text-[11px] sm:text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-[#D7E2EA]/80 border border-white/10 whitespace-nowrap"
                     >
                       {tech}
                     </span>
@@ -226,7 +226,7 @@ export const ProjectsSection: React.FC = () => {
                     href={activeProject.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 hover:from-cyan-500/30 hover:to-purple-500/30 text-white font-medium text-xs sm:text-sm border border-cyan-500/30 hover:border-cyan-400 transition-all shadow-[0_0_20px_rgba(34,211,238,0.12)] group"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 hover:from-cyan-500/30 hover:to-purple-500/30 text-[#D7E2EA] hover:text-white font-medium text-xs sm:text-sm border border-cyan-500/30 hover:border-cyan-400 transition-all shadow-[0_0_20px_rgba(34,211,238,0.12)] group"
                   >
                     <span>View Project</span>
                     <svg
@@ -250,7 +250,7 @@ export const ProjectsSection: React.FC = () => {
                       type="button"
                       onClick={() => cardSwapRef.current?.prev()}
                       aria-label="Previous Project"
-                      className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-white flex items-center justify-center transition-colors hover:text-cyan-400 active:scale-95"
+                      className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[#D7E2EA]/80 flex items-center justify-center transition-colors hover:text-cyan-400 active:scale-95"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -260,7 +260,7 @@ export const ProjectsSection: React.FC = () => {
                       type="button"
                       onClick={() => cardSwapRef.current?.next()}
                       aria-label="Next Project"
-                      className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-white flex items-center justify-center transition-colors hover:text-cyan-400 active:scale-95"
+                      className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[#D7E2EA]/80 flex items-center justify-center transition-colors hover:text-cyan-400 active:scale-95"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -280,8 +280,8 @@ export const ProjectsSection: React.FC = () => {
                         onClick={() => cardSwapRef.current?.goTo(idx)}
                         className={`px-2 py-1.5 rounded-xl border text-left transition-all ${
                           isActive
-                            ? 'bg-cyan-500/15 border-cyan-400 text-white shadow-[0_0_12px_rgba(34,211,238,0.2)]'
-                            : 'bg-white/[0.02] border-white/5 text-white/50 hover:bg-white/5 hover:text-white/80'
+                            ? 'bg-cyan-500/15 border-cyan-400 text-[#D7E2EA] shadow-[0_0_12px_rgba(34,211,238,0.2)]'
+                            : 'bg-white/[0.02] border-white/5 text-[#D7E2EA]/50 hover:bg-white/5 hover:text-[#D7E2EA]/85'
                         }`}
                       >
                         <div className="font-mono text-[10px] font-bold block">{card.number}</div>
