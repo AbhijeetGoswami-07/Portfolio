@@ -66,6 +66,85 @@ const SWAP_CARDS = [
 ];
 
 export const ProjectsSection: React.FC = () => {
+  const [viewportWidth, setViewportWidth] = React.useState<number>(
+    typeof window !== 'undefined' ? window.innerWidth : 1440
+  );
+
+  React.useEffect(() => {
+    const handleResize = () => setViewportWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const cardConfig = React.useMemo(() => {
+    if (viewportWidth < 640) {
+      // Mobile (e.g. 375px)
+      return {
+        width: 325,
+        height: 420,
+        cardDistance: 32,
+        verticalDistance: 44,
+        depth: 65,
+        skewAmount: 4,
+        containerH: 'h-[500px]',
+        imgH: 'h-[145px]',
+        titleSize: 'text-base',
+        taglineSize: 'text-[11px]',
+        descSize: 'text-[11px]',
+        pillSize: 'text-[9.5px]',
+      };
+    }
+    if (viewportWidth < 1024) {
+      // Tablet / small laptop (640px - 1023px)
+      return {
+        width: 520,
+        height: 420,
+        cardDistance: 46,
+        verticalDistance: 54,
+        depth: 80,
+        skewAmount: 5,
+        containerH: 'h-[580px]',
+        imgH: 'h-[190px]',
+        titleSize: 'text-lg',
+        taglineSize: 'text-xs',
+        descSize: 'text-xs',
+        pillSize: 'text-[10px]',
+      };
+    }
+    if (viewportWidth < 1400) {
+      // Standard Desktop (1024px - 1399px)
+      return {
+        width: 680,
+        height: 480,
+        cardDistance: 60,
+        verticalDistance: 66,
+        depth: 92,
+        skewAmount: 6,
+        containerH: 'h-[660px]',
+        imgH: 'h-[235px]',
+        titleSize: 'text-2xl',
+        taglineSize: 'text-xs sm:text-sm',
+        descSize: 'text-[13px]',
+        pillSize: 'text-[11px]',
+      };
+    }
+    // Wide Desktop (>= 1400px - matching large screens)
+    return {
+      width: 760,
+      height: 520,
+      cardDistance: 68,
+      verticalDistance: 72,
+      depth: 96,
+      skewAmount: 6,
+      containerH: 'h-[720px]',
+      imgH: 'h-[265px]',
+      titleSize: 'text-2xl sm:text-3xl',
+      taglineSize: 'text-sm',
+      descSize: 'text-sm',
+      pillSize: 'text-xs',
+    };
+  }, [viewportWidth]);
+
   return (
     <section
       id="projects"
@@ -88,14 +167,15 @@ export const ProjectsSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="w-full max-w-4xl h-[520px] sm:h-[560px] md:h-[600px] relative flex items-center justify-center">
+          <div className={`w-full max-w-6xl ${cardConfig.containerH} relative flex items-center justify-center`}>
             <CardSwap
-              width={490}
-              height={365}
-              cardDistance={52}
-              verticalDistance={60}
-              depth={88}
-              skewAmount={6}
+              key={`${cardConfig.width}-${cardConfig.height}`}
+              width={cardConfig.width}
+              height={cardConfig.height}
+              cardDistance={cardConfig.cardDistance}
+              verticalDistance={cardConfig.verticalDistance}
+              depth={cardConfig.depth}
+              skewAmount={cardConfig.skewAmount}
               delay={4500}
               pauseOnHover={true}
               draggable={true}
@@ -103,66 +183,66 @@ export const ProjectsSection: React.FC = () => {
             >
               {SWAP_CARDS.map((card) => (
                 <Card key={card.name}>
-                  <div className="w-full h-full p-4 sm:p-5 flex flex-col justify-between bg-[#14131A] text-[#f4f4f5] select-none border border-white/10 rounded-[inherit] overflow-hidden">
+                  <div className="w-full h-full p-5 sm:p-6 flex flex-col justify-between bg-[#14131A] text-[#f4f4f5] select-none border border-white/10 rounded-[inherit] overflow-hidden shadow-2xl">
                     {/* Card Top bar */}
-                    <div className="flex items-center justify-between pb-2 border-b border-white/5">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                    <div className="flex items-center justify-between pb-3 border-b border-white/5">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
                           {card.category}
                         </span>
-                        <span className="text-xs text-white/50 font-mono font-semibold">{card.number}</span>
+                        <span className="text-sm text-white/50 font-mono font-semibold">{card.number}</span>
                       </div>
                       <a
                         href={card.link}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="flex items-center gap-1.5 text-xs font-medium text-white/80 hover:text-white transition-colors bg-white/5 hover:bg-white/15 px-3 py-1 rounded-full border border-white/10"
+                        className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-white/80 hover:text-white transition-colors bg-white/5 hover:bg-white/15 px-3.5 py-1.5 rounded-full border border-white/10"
                       >
                         <span>View Project</span>
-                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                         </svg>
                       </a>
                     </div>
 
                     {/* Project Image Mockup */}
-                    <div className="relative w-full h-[155px] sm:h-[165px] my-2 rounded-xl overflow-hidden border border-white/10 bg-black/60 flex-shrink-0">
+                    <div className={`relative w-full ${cardConfig.imgH} my-3 rounded-xl overflow-hidden border border-white/10 bg-black/60 flex-shrink-0`}>
                       <img
                         src={card.image}
                         alt={card.name}
-                        className="w-full h-full object-cover pointer-events-none select-none"
+                        className="w-full h-full object-cover pointer-events-none select-none transition-transform duration-700 hover:scale-105"
                         draggable={false}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
-                      <div className="absolute bottom-2 left-3 right-3 text-left">
-                        <h4 className="font-bold text-white text-base sm:text-lg tracking-tight drop-shadow-md">
+                      <div className="absolute bottom-3 left-4 right-4 text-left">
+                        <h4 className={`font-bold text-white ${cardConfig.titleSize} tracking-tight drop-shadow-md`}>
                           {card.name}
                         </h4>
-                        <p className="text-[11px] text-cyan-300 font-medium line-clamp-1 drop-shadow-sm">
+                        <p className={`${cardConfig.taglineSize} text-cyan-300 font-medium line-clamp-1 drop-shadow-sm`}>
                           {card.tagline}
                         </p>
                       </div>
                     </div>
 
-                    {/* Project Description (Easy to understand, no cut-off) */}
-                    <p className="text-[11.5px] sm:text-xs text-[#D7E2EA]/85 leading-relaxed text-left my-1 font-light">
+                    {/* Project Description */}
+                    <p className={`${cardConfig.descSize} text-[#D7E2EA]/85 leading-relaxed text-left my-2 font-light`}>
                       {card.description}
                     </p>
 
                     {/* Card Footer: Tech Badges + Drag Hint */}
-                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/5 mt-auto">
-                      <div className="flex flex-wrap items-center gap-1.5 overflow-hidden">
+                    <div className="flex items-center justify-between gap-3 pt-3 border-t border-white/5 mt-auto">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 overflow-hidden">
                         {card.techStack.map((tech) => (
                           <span
                             key={tech}
-                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/70 border border-white/10 whitespace-nowrap"
+                            className={`${cardConfig.pillSize} font-mono px-2.5 py-1 rounded-md bg-white/5 text-white/75 border border-white/10 whitespace-nowrap`}
                           >
                             {tech}
                           </span>
                         ))}
                       </div>
-                      <span className="flex-shrink-0 flex items-center gap-1 text-[10px] text-cyan-400 font-medium">
+                      <span className="flex-shrink-0 flex items-center gap-1.5 text-xs text-cyan-400 font-medium">
                         <span>Swap</span> ↔
                       </span>
                     </div>
