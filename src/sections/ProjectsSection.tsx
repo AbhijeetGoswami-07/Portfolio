@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import FadeIn from '../components/FadeIn';
 import LiveProjectButton from '../components/LiveProjectButton';
 import ContactButton from '../components/ContactButton';
+import HalftoneReveal from '../components/HalftoneReveal';
 
 interface ProjectCardData {
   number: string;
@@ -23,9 +24,9 @@ const PROJECTS: ProjectCardData[] = [
     link: 'https://github.com/AbhijeetGoswami-07/CampusNet',
     description:
       'A verified student accommodation & living platform for Pune universities (COEP, MIT-WPU, Symbiosis, VIT) featuring transparent recurring expense breakdowns, side-by-side PG/hostel comparison, verified campus radius radar, and roommate compatibility matching with zero brokerage.',
-    col1_img1: 'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/campusnet_1.png',
-    col1_img2: 'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/campusnet_2.png',
-    col2_img: 'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/campusnet_3.png',
+    col1_img1: './projects/campusnet_1.png',
+    col1_img2: './projects/campusnet_2.png',
+    col2_img: './projects/campusnet_3.png',
   },
   {
     number: '02',
@@ -34,9 +35,9 @@ const PROJECTS: ProjectCardData[] = [
     link: 'https://github.com/AbhijeetGoswami-07/NetSage-AI',
     description:
       'An enterprise AI network troubleshooting tool featuring 10 deterministic protocol rule checkers (OSPF, VLAN, ARP, ACL), real-time Cisco CLI parsing, and a 5-stage human-governed verification pipeline across 40+ benchmark cases.',
-    col1_img1: 'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/netsage_1.png',
-    col1_img2: 'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/netsage_2.png',
-    col2_img: 'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/netsage_3.png',
+    col1_img1: './projects/netsage_1.png',
+    col1_img2: './projects/netsage_2.png',
+    col2_img: './projects/netsage_3.png',
   },
   {
     number: '03',
@@ -45,9 +46,9 @@ const PROJECTS: ProjectCardData[] = [
     link: 'https://github.com/AbhijeetGoswami-07/Safar-And-Saloon',
     description:
       'An immersive dual-mode retro Hi-Fi radio web platform streaming 150+ curated tracks across 10 vintage FM/AM frequencies with 60 FPS procedural perspective canvas rendering, realistic Web Audio API sound synthesis, sleep timers, and printable souvenir ticket generation.',
-    col1_img1: 'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/safar_1.png',
-    col1_img2: 'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/safar_2.png',
-    col2_img: 'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/safar_3.png',
+    col1_img1: './projects/safar_1.png',
+    col1_img2: './projects/safar_2.png',
+    col2_img: './projects/safar_3.png',
   },
 ];
 
@@ -161,17 +162,28 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, totalCards })
             </div>
           </div>
 
-          {/* Right column (60% width / 7 cols) has 1 tall image */}
-          <div className="md:col-span-7 w-full h-[clamp(290px,38vw,570px)] rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden bg-[#18181B] border border-white/5">
-            <img
+          {/* Right column (60% width / 7 cols) has 1 tall interactive Halftone Reveal showcase */}
+          <div className="md:col-span-7 w-full h-[clamp(290px,38vw,570px)] rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden bg-[#18181B] border border-white/5 relative group select-none">
+            <HalftoneReveal
               src={project.col2_img}
-              alt={`${project.name} main showcase`}
-              loading="lazy"
-              className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-              onError={(e) => {
-                e.currentTarget.src = fallback3;
-              }}
+              mode="duotone"
+              shape="dot"
+              cellSize={6}
+              angle={45}
+              inkColor="#D7E2EA"
+              accentColor={index === 0 ? '#38bdf8' : index === 1 ? '#a855f7' : '#f43f5e'}
+              paperColor="#0C0C0C"
+              revealRadius={160}
+              wander={true}
+              clickBurst={true}
+              className="w-full h-full cursor-crosshair"
             />
+
+            {/* Interactive hint badge */}
+            <div className="absolute top-4 right-4 sm:top-6 sm:right-6 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-[10px] sm:text-xs uppercase tracking-widest text-[#D7E2EA]/70 pointer-events-none select-none flex items-center gap-1.5 z-20">
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+              <span>Halftone Reveal • Hover & Click</span>
+            </div>
           </div>
         </div>
       </motion.div>
