@@ -2,21 +2,42 @@ import React from 'react';
 import Navbar from '../components/Navbar';
 import ContactButton from '../components/ContactButton';
 import HalftoneReveal from '../components/HalftoneReveal';
+import TechText from '../components/TechText';
 import FadeIn from '../components/FadeIn';
 
 export const HeroSection: React.FC = () => {
   return (
     <section className="relative w-full h-screen flex flex-col justify-between overflow-x-clip bg-[#0C0C0C] select-none">
-      {/* 1. Top Area: Navbar + Hero Heading */}
-      <div className="w-full flex flex-col z-0">
+      {/* 1. Top Area: Navbar + TechText Hero Name */}
+      <div className="w-full flex flex-col z-20">
         <Navbar />
 
-        <div className="w-full px-4 sm:px-6 md:px-8 mt-1 sm:mt-2 text-center flex items-center justify-center">
+        <div className="w-full px-2 sm:px-4 md:px-6 mt-1 sm:mt-2 flex items-center justify-center">
           <FadeIn delay={0.15} y={30} className="w-full">
-            <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap inline-flex items-center justify-center gap-3 sm:gap-4 md:gap-5 text-[10vw] sm:text-[10.8vw] md:text-[11.2vw] lg:text-[11.6vw]">
-              <span className="select-none">HI, I&apos;M</span>
-              <span className="select-none">ABHIJEET</span>
-            </h1>
+            <div className="w-full h-[120px] sm:h-[150px] md:h-[180px] lg:h-[200px] relative">
+              <TechText
+                text="HI, I'M ABHIJEET"
+                fontFamily="'Kanit', sans-serif"
+                fontWeight={900}
+                fontSize={160}
+                letterSpacing={-0.03}
+                color="#E2E8F0"
+                accentColor="#38bdf8"
+                align="center"
+                reveal="letter"
+                dashLength={4}
+                dashGap={2}
+                specks={15}
+                draggable={true}
+                clickKick={true}
+                selection={true}
+                labels={true}
+                sweep={true}
+                speed={0.8}
+                intro="none"
+                className="w-full h-full"
+              />
+            </div>
           </FadeIn>
         </div>
       </div>
