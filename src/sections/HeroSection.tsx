@@ -10,33 +10,16 @@ export const HeroSection: React.FC = () => {
       {/* 1. Navbar */}
       <Navbar />
 
-      {/* 2. Hero Heading: Flawlessly framing the 3D character */}
-      <div className="w-full flex items-center justify-between px-6 md:px-10 lg:px-14 z-0 mt-2 sm:mt-1">
-        {/* Left Side: ABHIJEET */}
-        <FadeIn delay={0.15} x={-20} y={0} className="flex-1 text-left z-0 min-w-0">
-          <span className="text-xs sm:text-sm uppercase tracking-[0.25em] text-cyan-400 font-semibold mb-1 block">
-            Hi, i&apos;m
-          </span>
-          <h1 className="hero-heading font-black uppercase tracking-tight leading-none text-[7.5vw] sm:text-[6.5vw] md:text-[4.8vw] lg:text-[5.2vw] whitespace-nowrap">
-            ABHIJEET
-          </h1>
-        </FadeIn>
-
-        {/* Center Spacer: calibrated to leave clean room for the 3D bust */}
-        <div className="w-[180px] sm:w-[260px] md:w-[320px] lg:w-[380px] xl:w-[420px] flex-shrink-0 pointer-events-none" />
-
-        {/* Right Side: GOSWAMI */}
-        <FadeIn delay={0.2} x={20} y={0} className="flex-1 text-right z-0 min-w-0">
-          <span className="text-xs sm:text-sm uppercase tracking-[0.25em] text-purple-400 font-semibold mb-1 block">
-            Data Science
-          </span>
-          <h1 className="hero-heading font-black uppercase tracking-tight leading-none text-[7.5vw] sm:text-[6.5vw] md:text-[4.8vw] lg:text-[5.2vw] whitespace-nowrap">
-            GOSWAMI
+      {/* 2. Hero Heading: Massive single title directly behind the portrait */}
+      <div className="w-full overflow-hidden mt-6 sm:mt-4 md:-mt-5 z-0 text-center flex items-center justify-center">
+        <FadeIn delay={0.15} y={40} className="w-full">
+          <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-[12.8vw] sm:text-[13.5vw] md:text-[14.5vw] lg:text-[15.5vw]">
+            Hi, i&apos;m abhijeet
           </h1>
         </FadeIn>
       </div>
 
-      {/* 3. Hero Portrait: Centered transparent 3D character bust */}
+      {/* 3. Hero Portrait: Centered living portrait */}
       <FadeIn delay={0.6} y={30} className="contents">
         <LivingPortrait />
       </FadeIn>
@@ -44,8 +27,8 @@ export const HeroSection: React.FC = () => {
       {/* 4. Bottom Bar */}
       <div className="w-full flex justify-between items-end px-6 md:px-10 pb-7 sm:pb-8 md:pb-10 z-20">
         <FadeIn delay={0.35} y={20}>
-          <p className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[180px] sm:max-w-[240px] md:max-w-[280px] text-[clamp(0.75rem,1.4vw,1.4rem)]">
-            Data Science student & creative developer turning data into precision results
+          <p className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px] text-[clamp(0.75rem,1.4vw,1.5rem)]">
+            A creative developer driven by crafting striking and unforgettable projects
           </p>
         </FadeIn>
 

@@ -384,9 +384,6 @@ export const LivingPortrait: React.FC = () => {
       className="hero-portrait-wrap"
       id="magnetWrap"
       ref={wrapRef}
-      style={{
-        top: '54%', // Elegantly positioned so the name above is fully visible
-      }}
     >
       <div className="hero-portrait-inner" id="magnetInner">
         <img
