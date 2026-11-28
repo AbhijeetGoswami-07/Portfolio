@@ -10,13 +10,13 @@ interface ServiceItem {
 const SERVICES: ServiceItem[] = [
   {
     number: '01',
-    name: 'Full Stack Engineering',
-    description: 'Building modern, high-performance web applications with React, TypeScript, Vite, Supabase, and Tailwind CSS with robust data synchronization and intuitive UX.',
+    name: 'Data Science & Analytics',
+    description: 'Transforming complex datasets into actionable precision models, predictive analytics, and automated reporting pipelines using Python and structured SQL.',
   },
   {
     number: '02',
-    name: 'Data Science & Analytics',
-    description: 'Transforming complex datasets into actionable precision models, predictive analytics, and automated reporting pipelines using Python and structured SQL.',
+    name: 'Full Stack Engineering',
+    description: 'Building modern, high-performance web applications with React, TypeScript, Vite, Supabase, and Tailwind CSS with robust data synchronization and intuitive UX.',
   },
   {
     number: '03',

@@ -15,12 +15,7 @@ export const ContactButton: React.FC<ContactButtonProps> = ({
     <button
       type="button"
       onClick={onClick || (() => {
-        const el = document.getElementById('contact');
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          window.location.href = 'mailto:abhijeetgoswami0456@gmail.com';
-        }
+        window.location.href = 'mailto:abhijeetgoswami0456@gmail.com';
       })}
       className={`contact-btn group relative inline-flex items-center justify-center rounded-full text-white font-medium uppercase tracking-widest transition-transform duration-300 hover:scale-105 active:scale-95 px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base cursor-pointer select-none ${className}`}
       style={{

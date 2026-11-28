@@ -9,7 +9,7 @@ interface LiveProjectButtonProps {
 export const LiveProjectButton: React.FC<LiveProjectButtonProps> = ({
   href = '#',
   className = '',
-  label = 'Live Project'
+  label = 'View Project'
 }) => {
   return (
     <a

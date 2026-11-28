@@ -6,14 +6,18 @@ interface MagnetProps {
   padding?: number;
   className?: string;
   disabled?: boolean;
+  activeTransition?: string;
+  inactiveTransition?: string;
 }
 
 export const Magnet: React.FC<MagnetProps> = ({
   children,
-  strength = 3.5,
-  padding = 60,
+  strength = 3,
+  padding = 150,
   className = '',
-  disabled = false
+  disabled = false,
+  activeTransition = 'transform 0.3s ease-out',
+  inactiveTransition = 'transform 0.6s ease-in-out',
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -57,9 +61,7 @@ export const Magnet: React.FC<MagnetProps> = ({
       className={`inline-block ${className}`}
       style={{
         transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
-        transition: isHovered
-          ? 'transform 0.3s cubic-bezier(0.25, 1, 0.5, 1)'
-          : 'transform 0.6s ease-in-out',
+        transition: isHovered ? activeTransition : inactiveTransition,
         willChange: 'transform',
       }}
     >

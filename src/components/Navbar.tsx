@@ -4,7 +4,7 @@ import FadeIn from './FadeIn';
 export const Navbar: React.FC = () => {
   const navItems = [
     { name: 'About', href: '#about' },
-    { name: 'Price', href: '#services' },
+    { name: 'Services', href: '#services' },
     { name: 'Projects', href: '#projects' },
     { name: 'Contact', href: '#contact' },
   ];
