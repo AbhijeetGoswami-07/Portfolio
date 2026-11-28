@@ -1,68 +1,8 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React from 'react';
 import FadeIn from '../components/FadeIn';
 import LiveProjectButton from '../components/LiveProjectButton';
 import ContactButton from '../components/ContactButton';
-import HalftoneReveal from '../components/HalftoneReveal';
 import CardSwap, { Card } from '../components/CardSwap';
-
-interface ProjectCardData {
-  number: string;
-  name: string;
-  category: string;
-  link: string;
-  description: string;
-  col1_img1: string;
-  col1_img2: string;
-  col2_img: string;
-}
-
-const PROJECTS: ProjectCardData[] = [
-  {
-    number: '01',
-    name: 'CampusNet',
-    category: 'Full Stack',
-    link: 'https://github.com/AbhijeetGoswami-07/CampusNet',
-    description:
-      'A verified student accommodation & living platform for Pune universities (COEP, MIT-WPU, Symbiosis, VIT) featuring transparent recurring expense breakdowns, side-by-side PG/hostel comparison, verified campus radius radar, and roommate compatibility matching with zero brokerage.',
-    col1_img1: './projects/campusnet_1.png',
-    col1_img2: './projects/campusnet_2.png',
-    col2_img: './projects/campusnet_3.png',
-  },
-  {
-    number: '02',
-    name: 'NetSage-AI',
-    category: 'Network AI',
-    link: 'https://github.com/AbhijeetGoswami-07/NetSage-AI',
-    description:
-      'An enterprise AI network troubleshooting tool featuring 10 deterministic protocol rule checkers (OSPF, VLAN, ARP, ACL), real-time Cisco CLI parsing, and a 5-stage human-governed verification pipeline across 40+ benchmark cases.',
-    col1_img1: './projects/netsage_1.png',
-    col1_img2: './projects/netsage_2.png',
-    col2_img: './projects/netsage_3.png',
-  },
-  {
-    number: '03',
-    name: 'Safar and Saloon',
-    category: 'Creative Tech',
-    link: 'https://github.com/AbhijeetGoswami-07/Safar-And-Saloon',
-    description:
-      'An immersive dual-mode retro Hi-Fi radio web platform streaming 150+ curated tracks across 10 vintage FM/AM frequencies with 60 FPS procedural perspective canvas rendering, realistic Web Audio API sound synthesis, sleep timers, and printable souvenir ticket generation.',
-    col1_img1: './projects/safar_1.png',
-    col1_img2: './projects/safar_2.png',
-    col2_img: './projects/safar_3.png',
-  },
-  {
-    number: '04',
-    name: 'ReUseHub',
-    category: 'Sustainable AI',
-    link: 'https://github.com/AbhijeetGoswami-07/ReUseHub',
-    description:
-      'A zero-waste circular economy & upcycling platform featuring AI product material diagnostics, 5 waste prevention pathways (Reuse, Repair, Upcycle, Donate, Recycle), interactive DIY blueprints, a community marketplace, and real-time ecological impact metrics.',
-    col1_img1: './projects/reusehub_2.png',
-    col1_img2: './projects/reusehub_3.png',
-    col2_img: './projects/reusehub_1.png',
-  },
-];
 
 interface MoreProjectItem {
   name: string;
@@ -128,114 +68,6 @@ const SWAP_CARDS = [
   },
 ];
 
-interface ProjectCardProps {
-  project: ProjectCardData;
-  index: number;
-  totalCards: number;
-}
-
-const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, totalCards }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start end', 'start start'],
-  });
-
-  const targetScale = 1 - (totalCards - 1 - index) * 0.03;
-  const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
-
-  const fallback1 = `./projects/${project.col1_img1.substring(project.col1_img1.lastIndexOf('/') + 1)}`;
-  const fallback2 = `./projects/${project.col1_img2.substring(project.col1_img2.lastIndexOf('/') + 1)}`;
-  const fallback3 = `./projects/${project.col2_img.substring(project.col2_img.lastIndexOf('/') + 1)}`;
-
-  return (
-    <div
-      ref={containerRef}
-      className="h-[85vh] flex items-center justify-center sticky top-24 md:top-32"
-      style={{
-        top: `${index * 28}px`,
-      }}
-    >
-      <motion.div
-        style={{ scale }}
-        className="w-full max-w-6xl rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:p-6 md:p-8 flex flex-col justify-between shadow-2xl overflow-hidden"
-      >
-        {/* Top row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 sm:pb-6 border-b border-[#D7E2EA]/20">
-          <div className="flex items-center gap-4 sm:gap-8">
-            <span className="font-black text-[#D7E2EA] leading-none text-[clamp(2.5rem,6vw,5rem)] select-none">
-              {project.number}
-            </span>
-            <div className="flex flex-col">
-              <span className="text-xs uppercase tracking-widest text-[#D7E2EA]/60 font-semibold">
-                {project.category}
-              </span>
-              <h3 className="font-medium uppercase text-[#D7E2EA] text-xl sm:text-2xl md:text-3xl mt-0.5">
-                {project.name}
-              </h3>
-            </div>
-          </div>
-
-          <LiveProjectButton href={project.link} label="View Project" />
-        </div>
-
-        {/* Bottom row: Two-column image grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 mt-4">
-          {/* Left column (40% width / 5 cols) has 2 stacked images */}
-          <div className="md:col-span-5 flex flex-col gap-4 sm:gap-6">
-            <div className="w-full h-[clamp(130px,16vw,230px)] rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden bg-[#18181B] border border-white/5">
-              <img
-                src={project.col1_img1}
-                alt={`${project.name} preview 1`}
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                onError={(e) => {
-                  e.currentTarget.src = fallback1;
-                }}
-              />
-            </div>
-            <div className="w-full h-[clamp(160px,22vw,340px)] rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden bg-[#18181B] border border-white/5">
-              <img
-                src={project.col1_img2}
-                alt={`${project.name} preview 2`}
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                onError={(e) => {
-                  e.currentTarget.src = fallback2;
-                }}
-              />
-            </div>
-          </div>
-
-          {/* Right column (60% width / 7 cols) has 1 tall interactive Halftone Reveal showcase */}
-          <div className="md:col-span-7 w-full h-[clamp(290px,38vw,570px)] rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden bg-[#18181B] border border-white/5 relative group select-none">
-            <HalftoneReveal
-              src={project.col2_img}
-              mode="duotone"
-              shape="dot"
-              cellSize={6}
-              angle={45}
-              inkColor="#D7E2EA"
-              accentColor={index === 0 ? '#38bdf8' : index === 1 ? '#a855f7' : index === 2 ? '#f43f5e' : '#10b981'}
-              paperColor="#0C0C0C"
-              revealRadius={160}
-              wander={true}
-              clickBurst={true}
-              className="w-full h-full cursor-crosshair"
-            />
-
-            {/* Interactive hint badge */}
-            <div className="absolute top-4 right-4 sm:top-6 sm:right-6 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-[10px] sm:text-xs uppercase tracking-widest text-[#D7E2EA]/70 pointer-events-none select-none flex items-center gap-1.5 z-20">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-              <span>Halftone Reveal • Hover & Click</span>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-    </div>
-  );
-};
-
 export const ProjectsSection: React.FC = () => {
   return (
     <section
@@ -251,7 +83,7 @@ export const ProjectsSection: React.FC = () => {
         </FadeIn>
 
         {/* Interactive 3D CardSwap Showcase */}
-        <FadeIn delay={0.1} y={30} className="w-full flex flex-col items-center mb-16 sm:mb-24">
+        <FadeIn delay={0.1} y={30} className="w-full flex flex-col items-center mb-10 sm:mb-16">
           <div className="inline-flex items-center gap-2 mb-6 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-[#D7E2EA]/70 select-none">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
             <span className="font-mono uppercase tracking-wider text-[11px] text-cyan-300">
@@ -259,15 +91,15 @@ export const ProjectsSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="w-full max-w-4xl h-[440px] sm:h-[480px] md:h-[520px] relative flex items-center justify-center">
+          <div className="w-full max-w-4xl h-[460px] sm:h-[500px] md:h-[540px] relative flex items-center justify-center">
             <CardSwap
-              width={460}
-              height={315}
-              cardDistance={48}
-              verticalDistance={56}
-              depth={85}
+              width={470}
+              height={325}
+              cardDistance={50}
+              verticalDistance={58}
+              depth={88}
               skewAmount={6}
-              delay={4000}
+              delay={4200}
               pauseOnHover={true}
               draggable={true}
               theme="dark"
@@ -290,7 +122,7 @@ export const ProjectsSection: React.FC = () => {
                         onClick={(e) => e.stopPropagation()}
                         className="flex items-center gap-1.5 text-xs font-medium text-white/80 hover:text-white transition-colors bg-white/5 hover:bg-white/15 px-3 py-1 rounded-full border border-white/10"
                       >
-                        <span>View Code</span>
+                        <span>View Project</span>
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                         </svg>
@@ -298,7 +130,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
 
                     {/* Project Image Mockup */}
-                    <div className="relative w-full h-[180px] sm:h-[195px] my-2 rounded-xl overflow-hidden border border-white/10 bg-black/60">
+                    <div className="relative w-full h-[185px] sm:h-[200px] my-2 rounded-xl overflow-hidden border border-white/10 bg-black/60">
                       <img
                         src={card.image}
                         alt={card.name}
@@ -332,20 +164,8 @@ export const ProjectsSection: React.FC = () => {
           </div>
         </FadeIn>
 
-        {/* 3 Sticky Stacking Cards */}
-        <div className="w-full flex flex-col">
-          {PROJECTS.map((project, index) => (
-            <ProjectCard
-              key={project.number}
-              project={project}
-              index={index}
-              totalCards={PROJECTS.length}
-            />
-          ))}
-        </div>
-
         {/* More Projects Section */}
-        <div className="w-full max-w-5xl mt-28 pt-16 flex flex-col items-center">
+        <div className="w-full max-w-5xl mt-12 pt-12 flex flex-col items-center">
           <FadeIn delay={0} y={30} className="w-full mb-8">
             <h3 className="hero-heading font-black uppercase text-2xl sm:text-3xl md:text-4xl text-left">
               More Projects
