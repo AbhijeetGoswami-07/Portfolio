@@ -2,6 +2,7 @@ import React from 'react';
 import FadeIn from '../components/FadeIn';
 import AnimatedText from '../components/AnimatedText';
 import ContactButton from '../components/ContactButton';
+import HalftoneReveal from '../components/HalftoneReveal';
 
 export const AboutSection: React.FC = () => {
   return (
@@ -70,51 +71,93 @@ export const AboutSection: React.FC = () => {
       </FadeIn>
 
       {/* Central Content */}
-      <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto">
-        <FadeIn delay={0} y={40}>
+      <div className="relative z-10 flex flex-col items-center max-w-6xl w-full mx-auto">
+        <FadeIn delay={0} y={40} className="text-center mb-10 sm:mb-14">
           <span className="text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-3 block">
             Data Science & Engineering • MITAOE Pune
           </span>
-          <h2 className="hero-heading font-black uppercase leading-none tracking-tight text-[clamp(3rem,12vw,160px)]">
+          <h2 className="hero-heading font-black uppercase leading-none tracking-tight text-[clamp(3rem,10vw,140px)]">
             About me
           </h2>
         </FadeIn>
 
-        <div className="h-10 sm:h-12 md:h-14" />
+        {/* 2-Column Responsive Grid: Interactive Halftone Portrait + Bio & Stats */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center w-full">
+          {/* Left Column (5 cols): Interactive Halftone Portrait */}
+          <div className="lg:col-span-5 flex justify-center w-full">
+            <FadeIn delay={0.15} y={30} className="w-full flex justify-center">
+              <div className="relative w-full max-w-[360px] sm:max-w-[400px] h-[440px] sm:h-[490px] md:h-[530px] rounded-[36px] sm:rounded-[44px] overflow-hidden bg-[#141416] border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.85)] group select-none">
+                <HalftoneReveal
+                  src="./abhijeet_avatar.png"
+                  fit="cover"
+                  mode="color"
+                  shape="dot"
+                  cellSize={6}
+                  angle={45}
+                  dotScale={1}
+                  paperColor="#141416"
+                  inkColor="#D7E2EA"
+                  revealRadius={160}
+                  wander={true}
+                  clickBurst={true}
+                  className="w-full h-full cursor-crosshair"
+                />
 
-        <AnimatedText
-          text="I am a second-year Data Science student at MIT Academy of Engineering, Alandi, Pune. Inspired by the composure of MS Dhoni, I tackle complex data, full-stack systems, and AI challenges with focus, intent, and precision. Let's build something incredible together!"
-          className="text-[#D7E2EA] font-medium leading-relaxed max-w-[620px] text-[clamp(1rem,2vw,1.35rem)] text-center px-4"
-        />
+                {/* Glass badge indicator */}
+                <div className="absolute top-4 right-4 sm:top-5 sm:right-5 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-[10px] sm:text-xs uppercase tracking-widest text-[#D7E2EA]/80 pointer-events-none select-none flex items-center gap-1.5 z-20">
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                  <span>Halftone • Hover & Click</span>
+                </div>
 
-        {/* Academic & Experience Stats */}
-        <FadeIn delay={0.2} y={25} className="w-full mt-12 sm:mt-16">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto">
-            <div className="p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
-              <span className="font-black text-3xl sm:text-4xl text-cyan-400 font-kanit">93.6%</span>
-              <span className="text-xs uppercase tracking-wider text-[#94a3b8] mt-1 font-medium">SSC Exam</span>
-            </div>
-            <div className="p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
-              <span className="font-black text-3xl sm:text-4xl text-purple-400 font-kanit">82.5%</span>
-              <span className="text-xs uppercase tracking-wider text-[#94a3b8] mt-1 font-medium">HSC Science</span>
-            </div>
-            <div className="p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
-              <span className="font-black text-3xl sm:text-4xl text-pink-400 font-kanit">282+</span>
-              <span className="text-xs uppercase tracking-wider text-[#94a3b8] mt-1 font-medium">Activities</span>
-            </div>
-            <div className="p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
-              <span className="font-black text-3xl sm:text-4xl text-emerald-400 font-kanit">5+</span>
-              <span className="text-xs uppercase tracking-wider text-[#94a3b8] mt-1 font-medium">Projects</span>
+                {/* Name tag pill at bottom */}
+                <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 bg-black/75 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10 pointer-events-none select-none flex items-center justify-between z-20">
+                  <div>
+                    <h4 className="text-sm sm:text-base font-bold text-white uppercase tracking-wider">Abhijeet Goswami</h4>
+                    <p className="text-[10px] sm:text-xs text-cyan-400 font-medium tracking-wide">Data Science & AI Engineer</p>
+                  </div>
+                  <span className="text-[10px] uppercase tracking-widest text-[#94a3b8] font-medium">MITAOE</span>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+
+          {/* Right Column (7 cols): Bio, Stats, and Contact */}
+          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left w-full">
+            <AnimatedText
+              text="I am a second-year Data Science student at MIT Academy of Engineering, Alandi, Pune. Inspired by the composure of MS Dhoni, I tackle complex data, full-stack systems, and AI challenges with focus, intent, and precision. Let's build something incredible together!"
+              className="text-[#D7E2EA] font-medium leading-relaxed text-[clamp(1rem,1.8vw,1.3rem)] px-2 lg:px-0"
+            />
+
+            {/* Academic & Experience Stats */}
+            <FadeIn delay={0.2} y={25} className="w-full mt-8 sm:mt-10">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full">
+                <div className="p-5 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
+                  <span className="font-black text-2xl sm:text-3xl text-cyan-400 font-kanit">93.6%</span>
+                  <span className="text-[10px] sm:text-xs uppercase tracking-wider text-[#94a3b8] mt-1 font-medium">SSC Exam</span>
+                </div>
+                <div className="p-5 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
+                  <span className="font-black text-2xl sm:text-3xl text-purple-400 font-kanit">82.5%</span>
+                  <span className="text-[10px] sm:text-xs uppercase tracking-wider text-[#94a3b8] mt-1 font-medium">HSC Science</span>
+                </div>
+                <div className="p-5 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
+                  <span className="font-black text-2xl sm:text-3xl text-pink-400 font-kanit">282+</span>
+                  <span className="text-[10px] sm:text-xs uppercase tracking-wider text-[#94a3b8] mt-1 font-medium">Activities</span>
+                </div>
+                <div className="p-5 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
+                  <span className="font-black text-2xl sm:text-3xl text-emerald-400 font-kanit">5+</span>
+                  <span className="text-[10px] sm:text-xs uppercase tracking-wider text-[#94a3b8] mt-1 font-medium">Projects</span>
+                </div>
+              </div>
+            </FadeIn>
+
+            {/* Contact Button */}
+            <div className="mt-8 sm:mt-10">
+              <FadeIn delay={0.25} y={20}>
+                <ContactButton />
+              </FadeIn>
             </div>
           </div>
-        </FadeIn>
-
-        <div className="h-12 sm:h-16" />
-
-        {/* Contact Button */}
-        <FadeIn delay={0.25} y={20}>
-          <ContactButton />
-        </FadeIn>
+        </div>
       </div>
     </section>
   );
