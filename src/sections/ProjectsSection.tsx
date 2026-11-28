@@ -12,20 +12,9 @@ interface MoreProjectItem {
 
 const MORE_PROJECTS: MoreProjectItem[] = [
   {
-    name: 'Personal Finance Dashboard',
-    description:
-      'A web application built with Python and Flask to track personal expenses and savings.',
-    link: 'https://github.com/AbhijeetGoswami-07/personal-finance-dashboard',
-  },
-  {
     name: 'Floating Waste Collector',
     description:
       'Autonomous solution for water body cleanup using integrated hardware-software logic.',
-  },
-  {
-    name: 'Student Expense Tracker',
-    description:
-      'Analyzing personal spending patterns using structured data analysis.',
   },
 ];
 
@@ -91,7 +80,7 @@ export const ProjectsSection: React.FC = () => {
         </FadeIn>
 
         {/* Interactive 3D CardSwap Showcase */}
-        <FadeIn delay={0.1} y={30} className="w-full flex flex-col items-center mb-10 sm:mb-16">
+        <FadeIn delay={0.1} y={30} className="w-full flex flex-col items-center mb-20 sm:mb-28 md:mb-36">
           <div className="inline-flex items-center gap-2 mb-6 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-[#D7E2EA]/70 select-none">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
             <span className="font-mono uppercase tracking-wider text-[11px] text-cyan-300">
@@ -99,7 +88,7 @@ export const ProjectsSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="w-full max-w-4xl h-[500px] sm:h-[540px] md:h-[580px] relative flex items-center justify-center">
+          <div className="w-full max-w-4xl h-[520px] sm:h-[560px] md:h-[600px] relative flex items-center justify-center">
             <CardSwap
               width={490}
               height={365}
@@ -185,7 +174,7 @@ export const ProjectsSection: React.FC = () => {
         </FadeIn>
 
         {/* More Projects Section */}
-        <div className="w-full max-w-5xl mt-12 pt-12 flex flex-col items-center">
+        <div className="w-full max-w-5xl mt-16 sm:mt-24 pt-8 flex flex-col items-center">
           <FadeIn delay={0} y={30} className="w-full mb-8">
             <h3 className="hero-heading font-black uppercase text-2xl sm:text-3xl md:text-4xl text-left">
               More Projects
