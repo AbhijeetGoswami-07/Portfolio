@@ -8,38 +8,44 @@ import FadeIn from '../components/FadeIn';
 export const HeroSection: React.FC = () => {
   return (
     <section className="relative w-full h-screen flex flex-col justify-between overflow-x-clip bg-[#0C0C0C] select-none">
-      {/* 1. Top Area: Navbar + TechText Hero Name */}
+      {/* 1. Top Area: Navbar + Layout Anchor for TechText */}
       <div className="w-full flex flex-col z-20">
         <Navbar />
 
-        <div className="w-full px-2 sm:px-4 md:px-6 mt-1 sm:mt-2 flex items-center justify-center">
-          <FadeIn delay={0.15} y={30} className="w-full">
-            <div className="w-full h-[120px] sm:h-[150px] md:h-[180px] lg:h-[200px] relative">
-              <TechText
-                text="HI, I'M ABHIJEET"
-                fontFamily="'Kanit', sans-serif"
-                fontWeight={900}
-                fontSize={160}
-                letterSpacing={-0.03}
-                color="#E2E8F0"
-                accentColor="#38bdf8"
-                align="center"
-                reveal="letter"
-                dashLength={4}
-                dashGap={2}
-                specks={15}
-                draggable={true}
-                clickKick={true}
-                selection={true}
-                labels={true}
-                sweep={true}
-                speed={0.8}
-                intro="none"
-                className="w-full h-full"
-              />
-            </div>
-          </FadeIn>
+        <div className="w-full px-2 sm:px-4 md:px-6 mt-1 sm:mt-2 flex items-center justify-center pointer-events-none">
+          <div
+            id="hero-text-anchor"
+            className="w-full h-[120px] sm:h-[150px] md:h-[180px] lg:h-[200px] pointer-events-none"
+          />
         </div>
+      </div>
+
+      {/* Full-Screen Interactive TechText: Box expanded to full home screen size so dragged letters are never clipped */}
+      <div className="absolute inset-0 w-full h-full z-30 pointer-events-none">
+        <TechText
+          text="HI, I'M ABHIJEET"
+          fontFamily="'Kanit', sans-serif"
+          fontWeight={900}
+          fontSize={160}
+          letterSpacing={-0.03}
+          color="#E2E8F0"
+          accentColor="#38bdf8"
+          align="center"
+          verticalAlign="top"
+          anchorId="hero-text-anchor"
+          reveal="letter"
+          dashLength={4}
+          dashGap={2}
+          specks={15}
+          draggable={true}
+          clickKick={true}
+          selection={true}
+          labels={true}
+          sweep={true}
+          speed={0.8}
+          intro="none"
+          className="w-full h-full"
+        />
       </div>
 
       {/* 2. Hero Portrait: Interactive Halftone Illustrated Portrait */}

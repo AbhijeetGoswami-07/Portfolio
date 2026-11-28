@@ -13,6 +13,10 @@ export interface TechTextProps {
   color?: string;
   accentColor?: string;
   align?: 'left' | 'center' | 'right';
+  verticalAlign?: 'top' | 'center' | 'bottom';
+  topOffset?: number;
+  maxTextHeight?: number;
+  anchorId?: string;
   reach?: number;
   softness?: number;
   dashLength?: number;
@@ -73,6 +77,10 @@ export const TechText: React.FC<TechTextProps> = ({
   color = 'currentColor',
   accentColor = 'currentColor',
   align = 'center',
+  verticalAlign = 'center',
+  topOffset,
+  maxTextHeight,
+  anchorId = 'hero-text-anchor',
   reach = 200,
   softness = 0.7,
   dashLength = 4,
@@ -109,6 +117,10 @@ export const TechText: React.FC<TechTextProps> = ({
       color,
       accentColor,
       align,
+      verticalAlign,
+      topOffset,
+      maxTextHeight,
+      anchorId,
       reach,
       softness,
       dashLength,
@@ -237,6 +249,9 @@ export const TechText: React.FC<TechTextProps> = ({
         s.fontSize,
         s.letterSpacing,
         s.align,
+        s.verticalAlign,
+        s.topOffset,
+        s.maxTextHeight,
         ink,
         s.dashLength,
         s.dashGap,
@@ -257,10 +272,15 @@ export const TechText: React.FC<TechTextProps> = ({
       const probe = scratchCtx;
       setFont(probe, s, s.fontSize);
       let m = probe.measureText(s.text);
+      const targetHeight =
+        s.maxTextHeight ||
+        (s.verticalAlign === 'top'
+          ? (width < 640 ? 120 : width < 768 ? 150 : width < 1024 ? 180 : 200)
+          : height);
       const fit = Math.min(
         1,
         (width * 0.9) / Math.max(m.actualBoundingBoxLeft + m.actualBoundingBoxRight, 1),
-        (height * 0.66) / Math.max(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, 1)
+        (targetHeight * 0.72) / Math.max(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, 1)
       );
       const size = s.fontSize * fit;
       setFont(probe, s, size);
@@ -271,7 +291,25 @@ export const TechText: React.FC<TechTextProps> = ({
       const start =
         s.align === 'left' ? margin : s.align === 'right' ? width - margin - inkWidth : (width - inkWidth) / 2;
       const x = start + m.actualBoundingBoxLeft;
-      const baseline = (height - inkHeight) / 2 + m.actualBoundingBoxAscent;
+
+      let baselineY;
+      if (s.verticalAlign === 'top') {
+        const anchor = s.anchorId && typeof document !== 'undefined' ? document.getElementById(s.anchorId) : null;
+        if (anchor && container) {
+          const aRect = anchor.getBoundingClientRect();
+          const cRect = container.getBoundingClientRect();
+          const anchorTop = aRect.top - cRect.top;
+          baselineY = anchorTop + (aRect.height - inkHeight) / 2 + m.actualBoundingBoxAscent;
+        } else if (s.topOffset !== undefined) {
+          baselineY = s.topOffset + m.actualBoundingBoxAscent;
+        } else {
+          const defaultTop = width < 640 ? 70 : width < 768 ? 85 : 95;
+          baselineY = defaultTop + m.actualBoundingBoxAscent;
+        }
+      } else {
+        baselineY = (height - inkHeight) / 2 + m.actualBoundingBoxAscent;
+      }
+      const baseline = baselineY;
       const xHeight = baseline - probe.measureText('x').actualBoundingBoxAscent;
       const capHeight = baseline - probe.measureText('H').actualBoundingBoxAscent;
       const ascender = baseline - probe.measureText('d').actualBoundingBoxAscent;
@@ -343,12 +381,14 @@ export const TechText: React.FC<TechTextProps> = ({
     };
 
     const glyphAt = (x, y) => {
-      if (!word || y < word.top - 24 || y > word.bottom + 24) return -1;
       let best = -1;
       let bestDistance = Infinity;
       glyphs.forEach((glyph, i) => {
         const x1 = glyph.box.x1 + glyph.offset.x;
         const x2 = glyph.box.x2 + glyph.offset.x;
+        const y1 = glyph.box.y1 + glyph.offset.y;
+        const y2 = glyph.box.y2 + glyph.offset.y;
+        if (y < y1 - 24 || y > y2 + 24) return;
         const d = x < x1 ? x1 - x : x > x2 ? x - x2 : 0;
         if (d < bestDistance) {
           bestDistance = d;
@@ -935,9 +975,47 @@ export const TechText: React.FC<TechTextProps> = ({
       pointer.inside = true;
       wake();
     };
+    const checkHover = (clientX, clientY) => {
+      if (!alive || !container) return;
+      const rect = container.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      if (dragging >= 0) {
+        pointer.x = x;
+        pointer.y = y;
+        wake();
+        return;
+      }
+
+      const hovered = glyphAt(x, y);
+      if (hovered >= 0) {
+        if (container.style.pointerEvents !== 'auto') {
+          container.style.pointerEvents = 'auto';
+        }
+        pointer.x = x;
+        pointer.y = y;
+        pointer.inside = true;
+        wake();
+      } else {
+        if (container.style.pointerEvents !== 'none') {
+          container.style.pointerEvents = 'none';
+        }
+        if (pointer.inside) {
+          pointer.inside = false;
+          wake();
+        }
+      }
+    };
+
+    const onWindowMove = e => {
+      checkHover(e.clientX, e.clientY);
+    };
+
     const onLeave = () => {
       if (dragging >= 0) return;
       pointer.inside = false;
+      if (container) container.style.pointerEvents = 'none';
       wake();
     };
     const onDown = e => {
@@ -954,17 +1032,20 @@ export const TechText: React.FC<TechTextProps> = ({
         dragging = index;
         grab.x = pointer.x - glyphs[index].offset.x;
         grab.y = pointer.y - glyphs[index].offset.y;
-        container.setPointerCapture?.(e.pointerId);
+        container.style.pointerEvents = 'auto';
+        try {
+          container.setPointerCapture?.(e.pointerId);
+        } catch (_) {}
       }
       wake();
     };
     const onUp = e => {
       if (dragging >= 0) {
         dragging = -1;
-        container.releasePointerCapture?.(e.pointerId);
-        const rect = container.getBoundingClientRect();
-        pointer.inside =
-          e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+        try {
+          container.releasePointerCapture?.(e.pointerId);
+        } catch (_) {}
+        checkHover(e.clientX, e.clientY);
       }
       if (
         e.type === 'pointerup' &&
@@ -986,6 +1067,7 @@ export const TechText: React.FC<TechTextProps> = ({
     container.addEventListener('pointerup', onUp, { passive: true });
     container.addEventListener('pointercancel', onUp, { passive: true });
     container.addEventListener('pointerleave', onLeave, { passive: true });
+    window.addEventListener('pointermove', onWindowMove, { passive: true });
     canvas.addEventListener('contextrestored', invalidateLayout);
 
     const resizeObserver = new ResizeObserver(resize);
@@ -1012,6 +1094,7 @@ export const TechText: React.FC<TechTextProps> = ({
       wakeRef.current = () => {};
       resizeObserver.disconnect();
       window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onWindowMove);
       intersectionObserver.disconnect();
       themeObserver.disconnect();
       schemeQuery?.removeEventListener?.('change', wake);
