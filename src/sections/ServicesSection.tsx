@@ -25,7 +25,7 @@ const SERVICES: ServiceItem[] = [
   },
   {
     number: '04',
-    name: 'Creative 3D & Audio Systems',
+    name: 'Creative Web & Audio Systems',
     description: 'Developing immersive browser platforms featuring 60 FPS procedural perspective canvas rendering, Web Audio API sound synthesis, and interactive WebGL meshes.',
   },
   {

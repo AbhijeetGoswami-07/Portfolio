@@ -401,7 +401,7 @@ export const LivingPortrait: React.FC = () => {
         <canvas id="faceGl" ref={canvasRef} aria-hidden="true"></canvas>
 
         <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-widest text-[#D7E2EA]/60 flex items-center gap-1 pointer-events-none whitespace-nowrap select-none">
-          <span>Interactive 3D Face • Drag to stretch • Eye-following</span>
+          <span>Interactive Face • Drag to stretch • Eye-following</span>
         </div>
       </div>
     </div>

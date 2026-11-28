@@ -28,7 +28,7 @@ export const HeroSection: React.FC = () => {
         {/* Right Side: GOSWAMI */}
         <FadeIn delay={0.2} x={20} y={0} className="flex-1 text-right z-0 min-w-0">
           <span className="text-xs sm:text-sm uppercase tracking-[0.25em] text-purple-400 font-semibold mb-1 block">
-            Data Science & 3D
+            Data Science
           </span>
           <h1 className="hero-heading font-black uppercase tracking-tight leading-none text-[7.5vw] sm:text-[6.5vw] md:text-[4.8vw] lg:text-[5.2vw] whitespace-nowrap">
             GOSWAMI
