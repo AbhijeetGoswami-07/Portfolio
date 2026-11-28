@@ -49,36 +49,6 @@ export const AboutSection: React.FC = () => {
         />
       </FadeIn>
 
-      {/* Decorative 3D Corner Element 3: Bottom-Left 3D Object */}
-      <FadeIn
-        delay={0.25}
-        x={-80}
-        y={0}
-        duration={0.9}
-        className="absolute bottom-[8%] left-[3%] sm:left-[6%] md:left-[10%] z-0 pointer-events-none"
-      >
-        <img
-          src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png"
-          alt="3D Abstract Object"
-          className="w-[100px] sm:w-[140px] md:w-[180px] object-contain select-none"
-        />
-      </FadeIn>
-
-      {/* Decorative 3D Corner Element 4: Bottom-Right 3D Group */}
-      <FadeIn
-        delay={0.3}
-        x={80}
-        y={0}
-        duration={0.9}
-        className="absolute bottom-[8%] right-[3%] sm:right-[6%] md:right-[10%] z-0 pointer-events-none"
-      >
-        <img
-          src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png"
-          alt="3D Group Object"
-          className="w-[130px] sm:w-[170px] md:w-[220px] object-contain select-none"
-        />
-      </FadeIn>
-
       {/* Central Content */}
       <div className="relative z-10 flex flex-col items-center max-w-6xl w-full mx-auto">
         <FadeIn delay={0} y={40} className="text-center mb-10 sm:mb-14">
@@ -162,46 +132,75 @@ export const AboutSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Interactive Certificates Showcase with FolderFloat */}
-        <FadeIn delay={0.3} y={30} className="w-full mt-24 sm:mt-32 pt-8 flex flex-col items-center text-center">
-          <span className="text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-2 block">
-            Verified Credentials
-          </span>
-          <h3 className="hero-heading font-black uppercase text-2xl sm:text-3xl md:text-4xl text-[#D7E2EA] mb-3">
-            Certificates & Honors
-          </h3>
-          <p className="text-xs sm:text-sm text-[#94a3b8] max-w-md mx-auto mb-4 px-4">
-            {isMobile
-              ? 'Tap the folder to release verified certificates into zero gravity. Drag and throw tags freely.'
-              : 'Hover to release verified certificates into zero gravity. Drag and fling tags inside the interactive field.'}
-          </p>
+        {/* Interactive Certificates Showcase: 2-Column Responsive Layout */}
+        <FadeIn delay={0.3} y={30} className="w-full mt-24 sm:mt-32 pt-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center w-full">
+            {/* Left Column: Heading, Bio & Credential Highlights */}
+            <div className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left">
+              <span className="text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-3 block">
+                Verified Credentials
+              </span>
+              <h3 className="hero-heading font-black uppercase text-3xl sm:text-4xl md:text-5xl text-[#D7E2EA] mb-4">
+                Certificates & Honors
+              </h3>
+              <p className="text-sm sm:text-base text-[#94a3b8] leading-relaxed mb-6 max-w-lg">
+                Verified technical proficiencies across Python, Machine Learning, Cisco network routing, and full-stack engineering alongside academic honors.
+              </p>
 
-          <div className="relative pt-80 sm:pt-72 md:pt-80 pb-12 flex items-center justify-center w-full">
-            <FolderFloat
-              items={[
-                'Python for Data Science',
-                'Machine Learning Foundations',
-                'Cisco Networking & Routing',
-                'Full-Stack Web Engineering',
-                'Database Systems & SQL',
-                'Academic Excellence • MITAOE'
-              ]}
-              label="Certificates"
-              sublabel="6 Verified Credentials"
-              trigger={isMobile ? 'click' : 'hover'}
-              physics={true}
-              drift={0.6}
-              folderColor="#141418"
-              frontColor="#1c1c24"
-              paperColor="#282834"
-              itemColor="#181820"
-              itemTextColor="#D7E2EA"
-              labelColor="#FFFFFF"
-              width={isMobile ? 190 : 220}
-              height={isMobile ? 140 : 154}
-              spread={isMobile ? 165 : 220}
-              lift={isMobile ? 24 : 32}
-            />
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-[#D7E2EA]/90 font-medium select-none mb-6">
+                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                <span>
+                  {isMobile
+                    ? 'Tap folder to release credentials in zero gravity'
+                    : 'Hover folder to release • Drag and fling in 0G'}
+                </span>
+              </div>
+
+              {/* Quick credential stats strip */}
+              <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-white/10 w-full max-w-md">
+                <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col items-center lg:items-start">
+                  <span className="font-bold text-2xl text-white font-kanit">6</span>
+                  <span className="text-[10px] text-[#94a3b8] uppercase tracking-wider font-medium mt-0.5">Verified</span>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col items-center lg:items-start">
+                  <span className="font-bold text-2xl text-cyan-400 font-kanit">0G</span>
+                  <span className="text-[10px] text-[#94a3b8] uppercase tracking-wider font-medium mt-0.5">Physics</span>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col items-center lg:items-start">
+                  <span className="font-bold text-2xl text-purple-400 font-kanit">MITAOE</span>
+                  <span className="text-[10px] text-[#94a3b8] uppercase tracking-wider font-medium mt-0.5">Honors</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Zero-Gravity FolderFloat */}
+            <div className="lg:col-span-7 flex items-center justify-center relative w-full pt-64 lg:pt-56 pb-10">
+              <FolderFloat
+                items={[
+                  'Python for Data Science',
+                  'Machine Learning Foundations',
+                  'Cisco Networking & Routing',
+                  'Full-Stack Web Engineering',
+                  'Database Systems & SQL',
+                  'Academic Excellence • MITAOE'
+                ]}
+                label="Certificates"
+                sublabel="6 Verified Credentials"
+                trigger={isMobile ? 'click' : 'hover'}
+                physics={true}
+                drift={0.6}
+                folderColor="#141418"
+                frontColor="#1c1c24"
+                paperColor="#282834"
+                itemColor="#181820"
+                itemTextColor="#D7E2EA"
+                labelColor="#FFFFFF"
+                width={isMobile ? 190 : 220}
+                height={isMobile ? 140 : 154}
+                spread={isMobile ? 165 : 220}
+                lift={isMobile ? 24 : 32}
+              />
+            </div>
           </div>
         </FadeIn>
       </div>
