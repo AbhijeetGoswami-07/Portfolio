@@ -371,29 +371,6 @@ export const ProjectsSection: React.FC = () => {
                             </span>
                             <span className="text-xs text-white/50 font-mono font-semibold">{card.number}</span>
                           </div>
-                          <a
-                            href={card.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="group relative inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-white uppercase tracking-wider px-3.5 py-1 rounded-full transition-transform duration-300 hover:scale-105 active:scale-95 select-none"
-                            style={{
-                              background: 'linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%)',
-                              boxShadow: '0px 2px 8px rgba(181, 1, 167, 0.3), inset 1px 1px 4px #7721B1',
-                              outline: '1.5px solid white',
-                              outlineOffset: '-1.5px',
-                            }}
-                          >
-                            <span>View Project</span>
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                              />
-                            </svg>
-                          </a>
                         </div>
 
                         {/* Project Image Mockup */}
