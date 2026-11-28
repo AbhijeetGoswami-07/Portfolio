@@ -58,7 +58,7 @@ export const Magnet: React.FC<MagnetProps> = ({
   return (
     <div
       ref={ref}
-      className={`inline-block ${className}`}
+      className={`relative inline-flex items-center justify-center ${className}`}
       style={{
         transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
         transition: isHovered ? activeTransition : inactiveTransition,

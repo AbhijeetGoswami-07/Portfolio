@@ -19,27 +19,25 @@ export const HeroSection: React.FC = () => {
         </FadeIn>
       </div>
 
-      {/* 3. Hero Portrait: Centered both vertically and horizontally with Magnet */}
-      <FadeIn
-        delay={0.6}
-        y={30}
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-[320px] sm:w-[420px] md:w-[500px] lg:w-[580px] xl:w-[620px] max-w-[90vw] pointer-events-auto"
-      >
-        <Magnet
-          padding={150}
-          strength={3}
-          activeTransition="transform 0.3s ease-out"
-          inactiveTransition="transform 0.6s ease-in-out"
-          className="w-full flex items-center justify-center"
-        >
-          <img
-            src="./abhijeet.png"
-            alt="Abhijeet Goswami"
-            draggable={false}
-            className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_25px_50px_rgba(0,0,0,0.9)]"
-          />
-        </Magnet>
-      </FadeIn>
+      {/* 3. Hero Portrait: Dead-center both vertically and horizontally */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 pt-6 sm:pt-10">
+        <FadeIn delay={0.6} y={30} className="pointer-events-auto flex items-center justify-center">
+          <Magnet
+            padding={150}
+            strength={3}
+            activeTransition="transform 0.3s ease-out"
+            inactiveTransition="transform 0.6s ease-in-out"
+            className="w-[340px] sm:w-[440px] md:w-[520px] lg:w-[600px] xl:w-[660px] max-w-[88vw] flex items-center justify-center"
+          >
+            <img
+              src="./abhijeet.png"
+              alt="Abhijeet Goswami"
+              draggable={false}
+              className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_25px_50px_rgba(0,0,0,0.95)]"
+            />
+          </Magnet>
+        </FadeIn>
+      </div>
 
       {/* 4. Bottom Bar */}
       <div className="w-full flex justify-between items-end px-6 md:px-10 pb-7 sm:pb-8 md:pb-10 z-20">
