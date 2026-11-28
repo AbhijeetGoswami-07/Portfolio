@@ -34,8 +34,10 @@ const SWAP_CARDS = [
     number: '01',
     name: 'CampusNet',
     category: 'Full Stack',
-    tagline: 'Verified student living & accommodation radar',
-    techStack: 'React • Node.js • Supabase • Leaflet',
+    tagline: 'Pune Student Accommodation & Living Radar',
+    description:
+      'Verified Pune student accommodation platform with zero brokerage. Features verified campus radius radar, transparent expense calculators, and roommate matching.',
+    techStack: ['React', 'Node.js', 'Supabase', 'Leaflet Map', 'Tailwind'],
     link: 'https://github.com/AbhijeetGoswami-07/CampusNet',
     image: './projects/campusnet_home.png',
   },
@@ -43,8 +45,10 @@ const SWAP_CARDS = [
     number: '02',
     name: 'NetSage-AI',
     category: 'Network AI',
-    tagline: 'Enterprise Cisco CLI parser & deterministic protocol engine',
-    techStack: 'Python • FastAPI • Cisco CLI • LLM Rules',
+    tagline: 'Enterprise Cisco CLI Parser & Rule Engine',
+    description:
+      'Evidence-backed enterprise network diagnostic assistant. Validates 10 deterministic protocol checkers (OSPF, VLAN, ARP, ACL) with real-time Cisco CLI parsing.',
+    techStack: ['Python', 'FastAPI', 'Cisco CLI', 'Deterministic AI', 'NetworkX'],
     link: 'https://github.com/AbhijeetGoswami-07/NetSage-AI',
     image: './projects/netsage_3.png',
   },
@@ -52,8 +56,10 @@ const SWAP_CARDS = [
     number: '03',
     name: 'Safar and Saloon',
     category: 'Creative Tech',
-    tagline: 'Vintage Hi-Fi dual-mode retro radio streaming 10 channels',
-    techStack: 'React • Web Audio API • 60FPS Canvas',
+    tagline: 'Vintage Hi-Fi Radio & Audio Synthesis',
+    description:
+      'Dual-mode retro Hi-Fi radio streaming 150+ curated tracks over 10 vintage FM/AM frequencies with 60 FPS procedural perspective canvas rendering and Web Audio.',
+    techStack: ['React', 'Web Audio API', 'HTML5 Canvas', '60 FPS Physics'],
     link: 'https://github.com/AbhijeetGoswami-07/Safar-And-Saloon',
     image: './projects/safar_3.png',
   },
@@ -61,8 +67,10 @@ const SWAP_CARDS = [
     number: '04',
     name: 'ReUseHub',
     category: 'Sustainable AI',
-    tagline: 'Zero-waste upcycling diagnostics & blueprint marketplace',
-    techStack: 'TypeScript • React • Supabase • AI Diagnostics',
+    tagline: 'Circular Economy & Upcycling Platform',
+    description:
+      'Zero-waste circular economy platform featuring AI product material diagnostics, 5 waste prevention pathways (Repair, Upcycle, Donate), and impact tracking.',
+    techStack: ['TypeScript', 'React', 'Supabase', 'AI Diagnostics', 'Eco Engine'],
     link: 'https://github.com/AbhijeetGoswami-07/ReUseHub',
     image: './projects/reusehub_1.png',
   },
@@ -91,29 +99,29 @@ export const ProjectsSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="w-full max-w-4xl h-[460px] sm:h-[500px] md:h-[540px] relative flex items-center justify-center">
+          <div className="w-full max-w-4xl h-[500px] sm:h-[540px] md:h-[580px] relative flex items-center justify-center">
             <CardSwap
-              width={470}
-              height={325}
-              cardDistance={50}
-              verticalDistance={58}
+              width={490}
+              height={365}
+              cardDistance={52}
+              verticalDistance={60}
               depth={88}
               skewAmount={6}
-              delay={4200}
+              delay={4500}
               pauseOnHover={true}
               draggable={true}
               theme="dark"
             >
               {SWAP_CARDS.map((card) => (
                 <Card key={card.name}>
-                  <div className="w-full h-full p-4 sm:p-5 flex flex-col justify-between bg-[#15141B] text-[#f4f4f5] select-none border border-white/10 rounded-[inherit]">
+                  <div className="w-full h-full p-4 sm:p-5 flex flex-col justify-between bg-[#14131A] text-[#f4f4f5] select-none border border-white/10 rounded-[inherit] overflow-hidden">
                     {/* Card Top bar */}
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between pb-2 border-b border-white/5">
                       <div className="flex items-center gap-2">
                         <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
                           {card.category}
                         </span>
-                        <span className="text-xs text-white/50 font-mono">{card.number}</span>
+                        <span className="text-xs text-white/50 font-mono font-semibold">{card.number}</span>
                       </div>
                       <a
                         href={card.link}
@@ -130,31 +138,43 @@ export const ProjectsSection: React.FC = () => {
                     </div>
 
                     {/* Project Image Mockup */}
-                    <div className="relative w-full h-[185px] sm:h-[200px] my-2 rounded-xl overflow-hidden border border-white/10 bg-black/60">
+                    <div className="relative w-full h-[155px] sm:h-[165px] my-2 rounded-xl overflow-hidden border border-white/10 bg-black/60 flex-shrink-0">
                       <img
                         src={card.image}
                         alt={card.name}
                         className="w-full h-full object-cover pointer-events-none select-none"
                         draggable={false}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                      <div className="absolute bottom-2.5 left-3 right-3 text-left">
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
+                      <div className="absolute bottom-2 left-3 right-3 text-left">
                         <h4 className="font-bold text-white text-base sm:text-lg tracking-tight drop-shadow-md">
                           {card.name}
                         </h4>
-                        <p className="text-[11px] sm:text-xs text-white/80 line-clamp-1 drop-shadow-sm">
+                        <p className="text-[11px] text-cyan-300 font-medium line-clamp-1 drop-shadow-sm">
                           {card.tagline}
                         </p>
                       </div>
                     </div>
 
-                    {/* Card Footer */}
-                    <div className="flex items-center justify-between text-[11px] text-white/50 pt-1 border-t border-white/5">
-                      <span className="truncate max-w-[260px] font-mono text-[10px] sm:text-[11px] text-white/60">
-                        {card.techStack}
-                      </span>
-                      <span className="flex items-center gap-1 text-[10px] text-cyan-400 font-medium">
-                        <span>Drag or click</span> ↔
+                    {/* Project Description (Easy to understand, no cut-off) */}
+                    <p className="text-[11.5px] sm:text-xs text-[#D7E2EA]/85 leading-relaxed text-left my-1 font-light">
+                      {card.description}
+                    </p>
+
+                    {/* Card Footer: Tech Badges + Drag Hint */}
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/5 mt-auto">
+                      <div className="flex flex-wrap items-center gap-1.5 overflow-hidden">
+                        {card.techStack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/70 border border-white/10 whitespace-nowrap"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="flex-shrink-0 flex items-center gap-1 text-[10px] text-cyan-400 font-medium">
+                        <span>Swap</span> ↔
                       </span>
                     </div>
                   </div>
