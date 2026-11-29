@@ -365,7 +365,6 @@ export const TechText: React.FC<TechTextProps> = ({
         glyphs.push({
           ...base,
           offset: sameGlyph ? kept.offset : { x: 0, y: 0 },
-          targetOffset: sameGlyph && kept.targetOffset ? kept.targetOffset : { x: 0, y: 0 },
           velocity: sameGlyph ? kept.velocity : { x: 0, y: 0 },
           outline: sameGlyph ? kept.outline : 0,
           shown: sameGlyph ? kept.shown : 1,
@@ -816,27 +815,21 @@ export const TechText: React.FC<TechTextProps> = ({
         if (i === dragging) {
           glyph.offset.x = approach(glyph.offset.x, pointer.x - grab.x, dt, 0.03);
           glyph.offset.y = approach(glyph.offset.y, pointer.y - grab.y, dt, 0.03);
-          if (!glyph.targetOffset) glyph.targetOffset = { x: 0, y: 0 };
-          glyph.targetOffset.x = glyph.offset.x;
-          glyph.targetOffset.y = glyph.offset.y;
           glyph.velocity.x = 0;
           glyph.velocity.y = 0;
           moving = true;
           return;
         }
         const { offset, velocity } = glyph;
-        const target = glyph.targetOffset || { x: 0, y: 0 };
-        const dx = offset.x - target.x;
-        const dy = offset.y - target.y;
-        if (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05 && Math.hypot(velocity.x, velocity.y) < 0.5) {
-          offset.x = target.x;
-          offset.y = target.y;
+        if (Math.abs(offset.x) < 0.05 && Math.abs(offset.y) < 0.05 && Math.hypot(velocity.x, velocity.y) < 0.5) {
+          offset.x = 0;
+          offset.y = 0;
           velocity.x = 0;
           velocity.y = 0;
           return;
         }
-        velocity.x += (-SPRING * dx - damping * velocity.x) * dt;
-        velocity.y += (-SPRING * dy - damping * velocity.y) * dt;
+        velocity.x += (-SPRING * offset.x - damping * velocity.x) * dt;
+        velocity.y += (-SPRING * offset.y - damping * velocity.y) * dt;
         offset.x += velocity.x * dt;
         offset.y += velocity.y * dt;
         moving = true;
@@ -977,6 +970,11 @@ export const TechText: React.FC<TechTextProps> = ({
       pointer.x = e.clientX - rect.left;
       pointer.y = e.clientY - rect.top;
     };
+    const onMove = e => {
+      locate(e);
+      pointer.inside = true;
+      wake();
+    };
     const checkHover = (clientX, clientY) => {
       if (!alive || !container) return;
       const rect = container.getBoundingClientRect();
@@ -1014,15 +1012,12 @@ export const TechText: React.FC<TechTextProps> = ({
       checkHover(e.clientX, e.clientY);
     };
 
-    let hasMovedDrag = false;
-
     const onLeave = () => {
       if (dragging >= 0) return;
       pointer.inside = false;
       if (container) container.style.pointerEvents = 'none';
       wake();
     };
-
     const onDown = e => {
       locate(e);
       pointer.inside = true;
@@ -1033,7 +1028,6 @@ export const TechText: React.FC<TechTextProps> = ({
       press.y = pointer.y;
       press.time = performance.now();
       press.index = index;
-      hasMovedDrag = false;
       if (s?.draggable && index >= 0) {
         dragging = index;
         grab.x = pointer.x - glyphs[index].offset.x;
@@ -1045,28 +1039,8 @@ export const TechText: React.FC<TechTextProps> = ({
       }
       wake();
     };
-
-    const onMove = e => {
-      locate(e);
-      pointer.inside = true;
-      if (dragging >= 0) {
-        if (Math.hypot(pointer.x - press.x, pointer.y - press.y) > 4) {
-          hasMovedDrag = true;
-        }
-      }
-      wake();
-    };
-
     const onUp = e => {
       if (dragging >= 0) {
-        const draggedGlyph = glyphs[dragging];
-        if (draggedGlyph && hasMovedDrag) {
-          // Place the position of the character there when released!
-          draggedGlyph.targetOffset = {
-            x: draggedGlyph.offset.x,
-            y: draggedGlyph.offset.y
-          };
-        }
         dragging = -1;
         try {
           container.releasePointerCapture?.(e.pointerId);
@@ -1076,56 +1050,15 @@ export const TechText: React.FC<TechTextProps> = ({
       if (
         e.type === 'pointerup' &&
         press.index >= 0 &&
-        !hasMovedDrag &&
         settingsRef.current?.clickKick &&
         !reducedMotion &&
-        performance.now() - press.time < 350
+        performance.now() - press.time < 450
       ) {
         const rect = container.getBoundingClientRect();
-        if (Math.hypot(e.clientX - rect.left - press.x, e.clientY - rect.top - press.y) < 6) {
-          kick(press.index);
-        }
+        if (Math.hypot(e.clientX - rect.left - press.x, e.clientY - rect.top - press.y) < 6) kick(press.index);
       }
       press.index = -1;
-      hasMovedDrag = false;
       wake();
-    };
-
-    const handleDoubleClick = (clientX, clientY) => {
-      if (!alive || !container) return;
-      const rect = container.getBoundingClientRect();
-      const x = clientX - rect.left;
-      const y = clientY - rect.top;
-      const index = glyphAt(x, y);
-
-      if (index >= 0) {
-        const glyph = glyphs[index];
-        const isMoved = Math.hypot(glyph.offset.x, glyph.offset.y) > 4;
-        if (isMoved) {
-          // Double click on a moved character sends it back to its original slot!
-          glyph.targetOffset = { x: 0, y: 0 };
-        } else {
-          // Double click on a character in place kicks / moves it with wave impulse!
-          kick(index);
-        }
-        wake();
-      } else {
-        // If double-clicked within hero section bounds, return all moved characters to their original positions!
-        if (clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom) {
-          let anyMoved = false;
-          glyphs.forEach(g => {
-            if (Math.hypot(g.offset.x, g.offset.y) > 4) {
-              g.targetOffset = { x: 0, y: 0 };
-              anyMoved = true;
-            }
-          });
-          if (anyMoved) wake();
-        }
-      }
-    };
-
-    const onDoubleClick = e => {
-      handleDoubleClick(e.clientX, e.clientY);
     };
 
     container.addEventListener('pointermove', onMove, { passive: true });
@@ -1135,7 +1068,6 @@ export const TechText: React.FC<TechTextProps> = ({
     container.addEventListener('pointercancel', onUp, { passive: true });
     container.addEventListener('pointerleave', onLeave, { passive: true });
     window.addEventListener('pointermove', onWindowMove, { passive: true });
-    window.addEventListener('dblclick', onDoubleClick);
     canvas.addEventListener('contextrestored', invalidateLayout);
 
     const resizeObserver = new ResizeObserver(resize);
@@ -1163,7 +1095,6 @@ export const TechText: React.FC<TechTextProps> = ({
       resizeObserver.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onWindowMove);
-      window.removeEventListener('dblclick', onDoubleClick);
       intersectionObserver.disconnect();
       themeObserver.disconnect();
       schemeQuery?.removeEventListener?.('change', wake);
