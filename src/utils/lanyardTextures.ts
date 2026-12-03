@@ -162,95 +162,131 @@ const createBackTexture = (): string => {
   if (!ctx) return '';
 
   const bg = ctx.createLinearGradient(0, 0, CARD_W, CARD_H);
-  bg.addColorStop(0, '#101016');
-  bg.addColorStop(1, '#161620');
+  bg.addColorStop(0, '#0B0B10');
+  bg.addColorStop(1, '#12131B');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, CARD_W, CARD_H);
 
   drawGridTexture(ctx, CARD_W, CARD_H);
 
-  // Accent top-right glow
-  const glow = ctx.createRadialGradient(CARD_W * 0.8, CARD_H * 0.25, 20, CARD_W * 0.8, CARD_H * 0.25, 450);
-  glow.addColorStop(0, 'rgba(34, 211, 238, 0.12)');
-  glow.addColorStop(1, 'rgba(34, 211, 238, 0)');
-  ctx.fillStyle = glow;
+  // Subtle ambient cyan & purple corners
+  const glowTop = ctx.createRadialGradient(CARD_W * 0.85, CARD_H * 0.2, 20, CARD_W * 0.85, CARD_H * 0.2, 420);
+  glowTop.addColorStop(0, 'rgba(34, 211, 238, 0.14)');
+  glowTop.addColorStop(1, 'rgba(34, 211, 238, 0)');
+  ctx.fillStyle = glowTop;
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+
+  const glowBot = ctx.createRadialGradient(CARD_W * 0.15, CARD_H * 0.8, 20, CARD_W * 0.15, CARD_H * 0.8, 420);
+  glowBot.addColorStop(0, 'rgba(192, 132, 252, 0.12)');
+  glowBot.addColorStop(1, 'rgba(192, 132, 252, 0)');
+  ctx.fillStyle = glowBot;
   ctx.fillRect(0, 0, CARD_W, CARD_H);
 
   ctx.save();
   // Header below slot
   ctx.fillStyle = '#22d3ee';
-  ctx.font = '700 24px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('VERIFIED CREDENTIAL', 72, 210);
+  ctx.font = '700 26px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText('EXPERIENCE • INTERNSHIPS', 68, 215);
 
-  ctx.fillStyle = '#D7E2EA';
-  ctx.font = '900 66px Kanit, system-ui, sans-serif';
-  ctx.fillText('ABHIJEET', 72, 295);
-  ctx.fillText('GOSWAMI', 72, 365);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '900 58px Kanit, system-ui, sans-serif';
+  ctx.fillText('ABHIJEET GOSWAMI', 68, 288);
 
   // Divider
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(72, 420);
-  ctx.lineTo(CARD_W - 72, 420);
+  ctx.moveTo(68, 326);
+  ctx.lineTo(CARD_W - 68, 326);
   ctx.stroke();
 
-  // Focus Pillars
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '700 22px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('CORE FOCUS', 72, 480);
-
-  const pillars = [
-    { label: 'Deterministic Network AI', color: '#c084fc' },
-    { label: 'Verified Full-Stack Systems', color: '#22d3ee' },
-    { label: 'Interactive 3D Web & Audio', color: '#f472b6' },
-    { label: 'Data Science & ML Pipelines', color: '#34d399' },
+  const internships = [
+    {
+      role: 'Summer Intern',
+      company: 'Edunet Foundation',
+      period: 'Jun 2026 – Sep 2026 • 4 mos • Remote',
+      program: 'Emerging Technologies (AICTE & IBM SkillsBuild)',
+      skills: 'Research Skills • Artificial Intelligence (AI)',
+      accent: '#22d3ee',
+      border: 'rgba(34, 211, 238, 0.38)',
+      bg: 'rgba(16, 22, 30, 0.92)',
+    },
+    {
+      role: 'Intern',
+      company: 'Cisco Networking Academy',
+      period: 'Jun 2026 – Aug 2026 • 3 mos • Remote',
+      program: 'Cisco AICTE Virtual Internship Program 2026',
+      skills: 'Artificial Intelligence (AI) • Problem Solving',
+      accent: '#c084fc',
+      border: 'rgba(192, 132, 252, 0.38)',
+      bg: 'rgba(20, 18, 30, 0.92)',
+    },
   ];
 
-  pillars.forEach((p, idx) => {
-    const y = 550 + idx * 88;
-    drawRoundedRect(ctx, 72, y - 42, CARD_W - 144, 66, 20);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+  internships.forEach((item, idx) => {
+    const cardY = 372 + idx * 450;
+    const cardH = 415;
+
+    drawRoundedRect(ctx, 68, cardY, CARD_W - 136, cardH, 32);
+    ctx.fillStyle = item.bg;
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = item.border;
     ctx.stroke();
 
-    ctx.fillStyle = p.color;
+    // Accent dot + Role
+    ctx.fillStyle = item.accent;
     ctx.beginPath();
-    ctx.arc(108, y - 9, 7, 0, Math.PI * 2);
+    ctx.arc(112, cardY + 66, 9, 0, Math.PI * 2);
     ctx.fill();
 
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 42px Kanit, system-ui, sans-serif';
+    ctx.fillText(item.role, 138, cardY + 79);
+
+    // Company
+    ctx.fillStyle = item.accent;
+    ctx.font = '700 32px Kanit, system-ui, sans-serif';
+    ctx.fillText(item.company, 104, cardY + 138);
+
+    // Period
     ctx.fillStyle = '#E2E8F0';
-    ctx.font = '500 28px Kanit, system-ui, sans-serif';
-    ctx.fillText(p.label, 134, y);
+    ctx.font = '600 23px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText(item.period, 104, cardY + 190);
+
+    // Divider inside card
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(104, cardY + 228);
+    ctx.lineTo(CARD_W - 104, cardY + 228);
+    ctx.stroke();
+
+    // Program details
+    ctx.fillStyle = '#F8FAFC';
+    ctx.font = '500 27px Kanit, system-ui, sans-serif';
+    ctx.fillText(item.program, 104, cardY + 286);
+
+    // Skills pill text
+    ctx.fillStyle = '#CBD5E1';
+    ctx.font = '600 23px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText(item.skills, 104, cardY + 348);
   });
 
-  // Stats / Credentials Box
-  drawRoundedRect(ctx, 72, 940, CARD_W - 144, 210, 28);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(34, 211, 238, 0.25)';
-  ctx.stroke();
-
-  ctx.fillStyle = '#22d3ee';
-  ctx.font = '800 54px Kanit, system-ui, sans-serif';
-  ctx.fillText('21+', 112, 1030);
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '600 22px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('VERIFIED CERTIFICATIONS', 112, 1075);
-  ctx.fillStyle = 'rgba(215, 226, 234, 0.7)';
-  ctx.font = '400 22px Kanit, system-ui, sans-serif';
-  ctx.fillText('Anthropic • Cisco • IBM SkillsBuild', 112, 1118);
-
   // Bottom bar
-  ctx.fillStyle = 'rgba(215, 226, 234, 0.55)';
-  ctx.font = '600 22px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('PUNE, INDIA • MITAOE', 72, CARD_H - 96);
+  ctx.fillStyle = '#E2E8F0';
+  ctx.font = '700 23px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText('PUNE, INDIA • MITAOE', 68, CARD_H - 84);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = '#22d3ee';
-  ctx.fillText('CLICK TO FLIP ↻', CARD_W - 72, CARD_H - 96);
+  ctx.fillText('CLICK TO FLIP ↻', CARD_W - 68, CARD_H - 84);
   ctx.restore();
+
+  // Outer subtle border
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(2, 2, CARD_W - 4, CARD_H - 4);
 
   return canvas.toDataURL('image/png');
 };
