@@ -2,17 +2,29 @@ import React, { useState, useEffect } from 'react';
 import FadeIn from '../components/FadeIn';
 import AnimatedText from '../components/AnimatedText';
 import ContactButton from '../components/ContactButton';
-import HalftoneReveal from '../components/HalftoneReveal';
+import Lanyard from '../components/Lanyard';
 import FolderFloat from '../components/FolderFloat';
+import { generateLanyardTextures, type LanyardTextures } from '../utils/lanyardTextures';
 
 export const AboutSection: React.FC = () => {
   const [isMobile, setIsMobile] = useState(false);
+  const [lanyardTextures, setLanyardTextures] = useState<LanyardTextures | null>(null);
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 640);
     check();
     window.addEventListener('resize', check);
     return () => window.removeEventListener('resize', check);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    generateLanyardTextures('./abhijeet_avatar.png').then((textures) => {
+      if (active) setLanyardTextures(textures);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
   return (
     <section
@@ -60,35 +72,38 @@ export const AboutSection: React.FC = () => {
           </h2>
         </FadeIn>
 
-        {/* 2-Column Responsive Grid: Interactive Halftone Portrait + Bio & Stats */}
+        {/* 2-Column Responsive Grid: Interactive 3D Lanyard Card + Bio & Stats */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center w-full">
-          {/* Left Column (5 cols): Interactive Halftone Portrait */}
-          <div className="lg:col-span-5 flex justify-center w-full">
-            <FadeIn delay={0.15} y={30} className="w-full flex justify-center">
-              <div className="relative w-full max-w-[360px] sm:max-w-[400px] h-[440px] sm:h-[490px] md:h-[530px] rounded-[36px] sm:rounded-[44px] overflow-hidden bg-[#141416] border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.85)] group select-none">
-                <HalftoneReveal
-                  src="./abhijeet_avatar.png"
-                  fit="cover"
-                  mode="color"
-                  shape="dot"
-                  cellSize={6}
-                  angle={45}
-                  dotScale={1}
-                  paperColor="#141416"
-                  inkColor="#D7E2EA"
-                  revealRadius={160}
-                  wander={true}
-                  clickBurst={true}
-                  className="w-full h-full cursor-crosshair"
+          {/* Left Column (5 cols): Interactive 3D Lanyard Badge */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center w-full">
+            <FadeIn delay={0.15} y={30} className="w-full flex flex-col items-center">
+              <div className="relative w-full lg:w-[115%] lg:-ml-[7.5%] h-[500px] sm:h-[560px] md:h-[600px] select-none">
+                <Lanyard
+                  frontImage={lanyardTextures?.frontImage || './abhijeet_avatar.png'}
+                  backImage={lanyardTextures?.backImage}
+                  strapImage={lanyardTextures?.strapImage}
+                  imageFit="cover"
+                  cardColor="#121218"
+                  strapColor="#14141B"
+                  orientation="portrait"
+                  finish="glossy"
+                  cornerRadius={0.28}
+                  size={0.54}
+                  anchor="center"
+                  strapLength={0.44}
+                  strapWidth={0.72}
+                  metal="silver"
+                  gravity={1}
+                  damping={0.5}
+                  elasticity={0.55}
+                  breeze={0.45}
+                  interactive={true}
+                  intro={true}
+                  className="w-full h-full"
                 />
-
-                {/* Name tag pill at bottom */}
-                <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 bg-black/75 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10 pointer-events-none select-none flex items-center justify-between z-20">
-                  <div>
-                    <h4 className="text-sm sm:text-base font-bold text-white uppercase tracking-wider">Abhijeet Goswami</h4>
-                    <p className="text-[10px] sm:text-xs text-cyan-400 font-medium tracking-wide">Data Science & AI Engineer</p>
-                  </div>
-                  <span className="text-[10px] uppercase tracking-widest text-[#94a3b8] font-medium">MITAOE</span>
+                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] text-[#94a3b8] pointer-events-none whitespace-nowrap backdrop-blur-sm">
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                  <span>Drag to swing • Click to flip</span>
                 </div>
               </div>
             </FadeIn>
