@@ -144,7 +144,7 @@ export const AboutSection: React.FC = () => {
                 Certificates & Honors
               </h3>
               <p className="text-sm sm:text-base text-[#94a3b8] leading-relaxed mb-6 max-w-lg">
-                Verified technical proficiencies across Python, Machine Learning, Cisco network routing, and full-stack engineering alongside academic honors.
+                Verified technical credentials spanning Artificial Intelligence, Cybersecurity, Cloud, Data Analytics, Python, JavaScript, and Operating Systems.
               </p>
 
               <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-[#D7E2EA]/90 font-medium select-none mb-6">
@@ -159,7 +159,7 @@ export const AboutSection: React.FC = () => {
               {/* Quick credential stats strip */}
               <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-white/10 w-full max-w-md">
                 <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col items-center lg:items-start">
-                  <span className="font-bold text-2xl text-white font-kanit">6</span>
+                  <span className="font-bold text-2xl text-white font-kanit">21</span>
                   <span className="text-[10px] text-[#94a3b8] uppercase tracking-wider font-medium mt-0.5">Verified</span>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col items-center lg:items-start">
@@ -174,21 +174,38 @@ export const AboutSection: React.FC = () => {
             </div>
 
             {/* Right Column: Zero-Gravity FolderFloat */}
-            <div className="lg:col-span-7 flex items-center justify-center relative w-full pt-64 lg:pt-56 pb-10">
+            <div className="lg:col-span-7 flex items-center justify-center relative w-full pt-80 lg:pt-[340px] pb-10">
               <FolderFloat
                 items={[
-                  'Python for Data Science',
-                  'Machine Learning Foundations',
-                  'Cisco Networking & Routing',
-                  'Full-Stack Web Engineering',
-                  'Database Systems & SQL',
-                  'Academic Excellence • MITAOE'
+                  'Getting Started with Artificial Intelligence',
+                  'Getting Started with Cybersecurity',
+                  'Journey to Cloud: Envisioning Your Solution',
+                  'AI Efficiencies and Governance',
+                  'Career Management Essentials',
+                  'Data Analytics Essentials',
+                  'Enterprise AI Business Solutions',
+                  'Find Insights with AI',
+                  'Human-AI Collaborative Planning',
+                  'Introduction to Modern AI',
+                  'JavaScript Essentials 1',
+                  'JavaScript Essentials 2',
+                  'Operating Systems Basics',
+                  'Python Essentials 1',
+                  'Python Essentials 2',
+                  'Responsible AI and Risk Management',
+                  'Apply AI: Analyze Customer Reviews',
+                  'Claude 101',
+                  'AI Fluency: Framework & Foundations',
+                  'AI Fluency for students',
+                  'AI Fluency for nonprofits'
                 ]}
                 label="Certificates"
-                sublabel="6 Verified Credentials"
+                sublabel="21 Verified Credentials"
                 trigger={isMobile ? 'click' : 'hover'}
                 physics={true}
                 drift={0.6}
+                openDuration={420}
+                stagger={24}
                 folderColor="#141418"
                 frontColor="#1c1c24"
                 paperColor="#282834"
@@ -197,8 +214,8 @@ export const AboutSection: React.FC = () => {
                 labelColor="#FFFFFF"
                 width={isMobile ? 190 : 220}
                 height={isMobile ? 140 : 154}
-                spread={isMobile ? 165 : 220}
-                lift={isMobile ? 24 : 32}
+                spread={isMobile ? 165 : 310}
+                lift={isMobile ? 22 : 28}
               />
             </div>
           </div>

@@ -165,10 +165,17 @@
 .folder-float[data-open] .folder-float__items::before {
   content: '';
   position: absolute;
-  top: calc(-1 * (var(--ff-lift) + 140px));
+  top: calc(-1 * (var(--ff-lift) + 340px));
   left: calc(-1 * (var(--ff-spread) + 120px));
   width: calc(2 * var(--ff-spread) + 240px);
-  height: calc(var(--ff-lift) + 140px);
+  height: calc(var(--ff-lift) + 340px);
+}
+
+.folder-float[data-dense] .folder-float__item {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 15px;
+  font-size: 11.5px;
 }
 
 .folder-float__item {

@@ -9,7 +9,7 @@ const { Bodies, Body, Composite, Engine } = Matter;
 
 const DEFAULT_ITEMS = ['Try a warmer palette', 'Tighten the spacing', 'Logo feels small', 'Love the new hero'];
 const PAD = 28;
-const CHAR = 6.8;
+const CHAR = 6.2;
 const GAP = 12;
 const ROW = 52;
 const DRAG_MIN = 4;
@@ -21,28 +21,31 @@ const jitter = i => {
 };
 
 const layout = (list, spread, lift, tilt, sizes) => {
+  const dense = list.length > 8;
+  const gap = dense ? 8 : GAP;
+  const rowStep = dense ? 38 : ROW;
   const rows = [];
   let row = [];
   let width = 0;
   list.forEach((item, i) => {
     const pw = sizes[i]?.w ?? PAD + item.label.length * CHAR;
-    if (row.length && width + GAP + pw > spread * 2) {
+    if (row.length && width + gap + pw > spread * 2) {
       rows.push({ items: row, width });
       row = [];
       width = 0;
     }
     row.push({ i, pw });
-    width += (row.length > 1 ? GAP : 0) + pw;
+    width += (row.length > 1 ? gap : 0) + pw;
   });
   if (row.length) rows.push({ items: row, width });
   const pos = [];
   rows.forEach((r, ri) => {
     let x = -r.width / 2;
-    const shift = (ri % 2 ? 1 : -1) * Math.min(16, spread * 0.1);
+    const shift = (ri % 2 ? 1 : -1) * Math.min(14, spread * 0.08);
     r.items.forEach(({ i, pw }) => {
       const j = jitter(i);
-      pos[i] = { x: x + pw / 2 + shift + (j - 0.5) * 6, y: -lift - ri * ROW - j * 6, r: tilt * (j * 2 - 1) };
-      x += pw + GAP;
+      pos[i] = { x: x + pw / 2 + shift + (j - 0.5) * 6, y: -lift - ri * rowStep - j * 5, r: tilt * (j * 2 - 1) };
+      x += pw + gap;
     });
   });
   return pos;
@@ -327,6 +330,7 @@ export default function FolderFloat({
       data-open={open ? '' : undefined}
       data-live={live ? '' : undefined}
       data-physics={physics ? '' : undefined}
+      data-dense={n > 8 ? '' : undefined}
       data-trigger={trigger}
       onPointerEnter={hover ? () => set(true) : undefined}
       onPointerLeave={
