@@ -35,6 +35,7 @@ export interface TechTextProps {
   intro?: 'none' | 'type' | 'assemble' | 'metrics';
   introDuration?: number;
   guides?: boolean;
+  onDisplacedChange?: (displaced: boolean) => void;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -99,6 +100,7 @@ export const TechText: React.FC<TechTextProps> = ({
   intro = 'none',
   introDuration = 2,
   guides = false,
+  onDisplacedChange,
   className = '',
   style
 }) => {
@@ -138,7 +140,8 @@ export const TechText: React.FC<TechTextProps> = ({
       clickKick,
       intro,
       introDuration,
-      guides
+      guides,
+      onDisplacedChange
     };
     wakeRef.current();
   });
@@ -175,6 +178,7 @@ export const TechText: React.FC<TechTextProps> = ({
     let introducing = false;
     let fontsReady = !document.fonts;
     let guideAlpha = 0;
+    let wasDisplaced = false;
     const kicks = [];
     const press = { x: 0, y: 0, time: 0, index: -1 };
     const pointer = { x: 0, y: 0, inside: false };
@@ -943,6 +947,12 @@ export const TechText: React.FC<TechTextProps> = ({
       if (presence > 0.001) drawReveal(s);
       drawFrame(s, accent);
 
+      const anyDisplaced = dragging >= 0 || glyphs.some(g => Math.hypot(g.offset.x, g.offset.y) > 2);
+      if (anyDisplaced !== wasDisplaced) {
+        wasDisplaced = anyDisplaced;
+        s.onDisplacedChange?.(anyDisplaced);
+      }
+
       const settling =
         moving ||
         introducing ||
@@ -1018,17 +1028,18 @@ export const TechText: React.FC<TechTextProps> = ({
       if (container) container.style.pointerEvents = 'none';
       wake();
     };
-    const onDown = e => {
+    const startDragAt = e => {
       locate(e);
       pointer.inside = true;
       const s = settingsRef.current;
       const primary = e.pointerType !== 'mouse' || e.button === 0;
       const index = introducing || !primary ? -1 : glyphAt(pointer.x, pointer.y);
+      if (index < 0) return false;
       press.x = pointer.x;
       press.y = pointer.y;
       press.time = performance.now();
       press.index = index;
-      if (s?.draggable && index >= 0) {
+      if (s?.draggable) {
         dragging = index;
         grab.x = pointer.x - glyphs[index].offset.x;
         grab.y = pointer.y - glyphs[index].offset.y;
@@ -1038,6 +1049,16 @@ export const TechText: React.FC<TechTextProps> = ({
         } catch (_) {}
       }
       wake();
+      return true;
+    };
+    const onDown = e => {
+      if (dragging >= 0) return;
+      startDragAt(e);
+    };
+    const onWindowDown = e => {
+      if (dragging >= 0) return;
+      if (e.target instanceof Element && e.target.closest('a, button, input, textarea, select')) return;
+      startDragAt(e);
     };
     const onUp = e => {
       if (dragging >= 0) {
@@ -1068,6 +1089,9 @@ export const TechText: React.FC<TechTextProps> = ({
     container.addEventListener('pointercancel', onUp, { passive: true });
     container.addEventListener('pointerleave', onLeave, { passive: true });
     window.addEventListener('pointermove', onWindowMove, { passive: true });
+    window.addEventListener('pointerdown', onWindowDown, { passive: true });
+    window.addEventListener('pointerup', onUp, { passive: true });
+    window.addEventListener('pointercancel', onUp, { passive: true });
     canvas.addEventListener('contextrestored', invalidateLayout);
 
     const resizeObserver = new ResizeObserver(resize);
@@ -1095,6 +1119,9 @@ export const TechText: React.FC<TechTextProps> = ({
       resizeObserver.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onWindowMove);
+      window.removeEventListener('pointerdown', onWindowDown);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
       intersectionObserver.disconnect();
       themeObserver.disconnect();
       schemeQuery?.removeEventListener?.('change', wake);

@@ -5,6 +5,8 @@ import TechText from '../components/TechText';
 import FadeIn from '../components/FadeIn';
 
 export const HeroSection: React.FC = () => {
+  const [isTextDisplaced, setIsTextDisplaced] = React.useState(false);
+
   return (
     <section className="relative w-full h-screen flex flex-col justify-between overflow-x-clip bg-[#0C0C0C] select-none">
       {/* 1. Top Area: Navbar + Layout Anchor for TechText */}
@@ -92,8 +94,12 @@ export const HeroSection: React.FC = () => {
         </svg>
       </div>
 
-      {/* 3. TechText Hero Headline: Positioned behind portrait head to match reference Image 1 */}
-      <div className="absolute inset-0 w-full h-full z-10 pointer-events-none">
+      {/* 3. TechText Hero Headline: Behind portrait hair at rest (z-10), elevates on top while dragging (z-30) */}
+      <div
+        className={`absolute inset-0 w-full h-full pointer-events-none ${
+          isTextDisplaced ? 'z-30' : 'z-10'
+        }`}
+      >
         <TechText
           text="HI, I'M ABHIJEET"
           fontFamily="'Kanit', sans-serif"
@@ -116,6 +122,7 @@ export const HeroSection: React.FC = () => {
           sweep={true}
           speed={0.8}
           intro="none"
+          onDisplacedChange={setIsTextDisplaced}
           className="w-full h-full"
         />
       </div>
