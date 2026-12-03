@@ -65,31 +65,35 @@ html, body, #root {
 .hero-portrait-wrap {
   position: absolute;
   left: 50%;
-  top: 56%;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-  width: 320px;
-  touch-action: pan-y;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: 20;
+  height: clamp(360px, 66vh, 520px);
+  width: auto;
+  pointer-events: none;
 }
 
 @media (min-width: 640px) {
   .hero-portrait-wrap {
-    width: 390px;
-    top: 56%;
+    height: clamp(440px, 70vh, 600px);
   }
 }
 
 @media (min-width: 768px) {
   .hero-portrait-wrap {
-    width: 450px;
-    top: 57%;
+    height: clamp(480px, 74vh, 650px);
   }
 }
 
 @media (min-width: 1024px) {
   .hero-portrait-wrap {
-    width: clamp(420px, 58vh, 34vw);
-    top: 58%;
+    height: clamp(500px, 77vh, 710px);
+  }
+}
+
+@media (min-width: 1400px) {
+  .hero-portrait-wrap {
+    height: clamp(540px, 79vh, 760px);
   }
 }
 
