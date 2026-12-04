@@ -2,6 +2,7 @@ import React from 'react';
 import HeroSection from './sections/HeroSection';
 import MarqueeSection from './sections/MarqueeSection';
 import AboutSection from './sections/AboutSection';
+import ExperienceSection from './sections/ExperienceSection';
 import ServicesSection from './sections/ServicesSection';
 import ProjectsSection from './sections/ProjectsSection';
 
@@ -17,13 +18,16 @@ export const App: React.FC = () => {
       {/* 2. Marquee Section with Project Screenshots */}
       <MarqueeSection />
 
-      {/* 3. About Section with Stats */}
+      {/* 3. About Section with Stats & Lanyard */}
       <AboutSection />
 
-      {/* 4. Services Section with Technical Capabilities */}
+      {/* 4. Internship Experience Section */}
+      <ExperienceSection />
+
+      {/* 5. Services Section with Technical Capabilities */}
       <ServicesSection />
 
-      {/* 5. Projects Section with CampusNet, NetSage-AI, Safar & Saloon */}
+      {/* 6. Projects Section with CampusNet, NetSage-AI, Safar & Saloon */}
       <ProjectsSection />
     </main>
   );
