@@ -1,18 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 const ROW1_IMAGES = [
-  'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/campusnet_1.png',
-  'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/campusnet_2.png',
-  'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/campusnet_3.png',
-  'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/netsage_1.png',
-  'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/netsage_2.png',
+  './projects/campusnet_1.png',
+  './projects/campusnet_2.png',
+  './projects/campusnet_3.png',
+  './projects/netsage_1.png',
+  './projects/netsage_2.png',
 ];
 
 const ROW2_IMAGES = [
-  'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/netsage_3.png',
-  'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/safar_1.png',
-  'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/safar_2.png',
-  'https://raw.githubusercontent.com/AbhijeetGoswami-07/portfolio/main/public/projects/safar_3.png',
+  './projects/netsage_3.png',
+  './projects/safar_1.png',
+  './projects/safar_2.png',
+  './projects/safar_3.png',
 ];
 
 export const MarqueeSection: React.FC = () => {
