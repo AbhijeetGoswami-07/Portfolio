@@ -65,7 +65,7 @@ export const ExperienceSection: React.FC = () => {
   return (
     <section
       id="experience"
-      className="relative w-full bg-[#0C0C0C] px-5 sm:px-8 md:px-10 pt-10 sm:pt-14 pb-24 sm:pb-32 select-none"
+      className="relative w-full bg-[#0C0C0C] px-5 sm:px-8 md:px-10 pt-8 sm:pt-12 pb-20 sm:pb-24 select-none border-t border-white/10"
     >
       <div className="max-w-6xl mx-auto flex flex-col items-center">
         {/* Section Heading */}

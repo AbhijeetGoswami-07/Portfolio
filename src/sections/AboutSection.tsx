@@ -29,7 +29,7 @@ export const AboutSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="relative min-h-screen w-full bg-[#0C0C0C] flex flex-col items-center justify-center px-5 sm:px-8 md:px-10 py-20 overflow-hidden select-none"
+      className="relative w-full bg-[#0C0C0C] flex flex-col items-center justify-center px-5 sm:px-8 md:px-10 pt-16 sm:pt-20 pb-12 sm:pb-16 overflow-hidden select-none"
     >
       {/* Decorative 3D Corner Element 1: Top-Left Moon Icon */}
       <FadeIn
@@ -73,11 +73,11 @@ export const AboutSection: React.FC = () => {
         </FadeIn>
 
         {/* 2-Column Responsive Grid: Interactive 3D Lanyard Card + Bio & Stats */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
           {/* Left Column (5 cols): Interactive 3D Lanyard Badge */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center w-full">
             <FadeIn delay={0.15} y={30} className="w-full flex flex-col items-center">
-              <div className="relative w-full lg:w-[115%] lg:-ml-[7.5%] h-[500px] sm:h-[560px] md:h-[600px] select-none">
+              <div className="relative w-full lg:w-[115%] lg:-ml-[7.5%] h-[450px] sm:h-[490px] md:h-[520px] select-none">
                 <Lanyard
                   frontImage={lanyardTextures?.frontImage || './abhijeet_avatar.png'}
                   backImage={lanyardTextures?.backImage}
@@ -88,9 +88,9 @@ export const AboutSection: React.FC = () => {
                   orientation="portrait"
                   finish="glossy"
                   cornerRadius={0.28}
-                  size={0.54}
+                  size={0.6}
                   anchor="center"
-                  strapLength={0.44}
+                  strapLength={0.42}
                   strapWidth={0.72}
                   metal="silver"
                   gravity={1}
@@ -101,7 +101,7 @@ export const AboutSection: React.FC = () => {
                   intro={true}
                   className="w-full h-full"
                 />
-                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] text-[#94a3b8] pointer-events-none whitespace-nowrap backdrop-blur-sm">
+                <div className="absolute bottom-1 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] text-[#94a3b8] pointer-events-none whitespace-nowrap backdrop-blur-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
                   <span>Drag to swing • Click to flip</span>
                 </div>
@@ -148,31 +148,31 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* Interactive Certificates Showcase: 2-Column Responsive Layout */}
-        <FadeIn delay={0.3} y={30} className="w-full mt-24 sm:mt-32 pt-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center w-full">
-            {/* Left Column: Heading, Bio & Credential Highlights */}
+        <FadeIn delay={0.25} y={25} className="w-full mt-10 sm:mt-14 pt-10 border-t border-white/10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start w-full">
+            {/* Left Column: Heading, Bio, Stats & Issuing Organizations */}
             <div className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left">
-              <span className="text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-3 block">
+              <span className="text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-2 block font-mono">
                 Verified Credentials
               </span>
-              <h3 className="hero-heading font-black uppercase text-3xl sm:text-4xl md:text-5xl text-[#D7E2EA] mb-4">
+              <h3 className="hero-heading font-black uppercase text-3xl sm:text-4xl md:text-5xl text-[#D7E2EA] mb-3">
                 Certificates & Honors
               </h3>
-              <p className="text-sm sm:text-base text-[#94a3b8] leading-relaxed mb-6 max-w-lg">
+              <p className="text-sm sm:text-base text-[#94a3b8] leading-relaxed mb-5 max-w-lg">
                 Verified technical credentials spanning Artificial Intelligence, Cybersecurity, Cloud, Data Analytics, Python, JavaScript, and Operating Systems.
               </p>
 
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-[#D7E2EA]/90 font-medium select-none mb-6">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-[#D7E2EA]/90 font-medium select-none mb-5">
                 <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
                 <span>
                   {isMobile
-                    ? 'Tap folder to release credentials in zero gravity'
-                    : 'Hover folder to release • Drag and fling in 0G'}
+                    ? 'Tap folder to toggle • Drag & fling in 0G'
+                    : 'Drag & fling tags in 0G • Click folder to toggle'}
                 </span>
               </div>
 
               {/* Quick credential stats strip */}
-              <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-white/10 w-full max-w-md">
+              <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-5 border-t border-white/10 w-full max-w-md mb-4">
                 <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col items-center lg:items-start">
                   <span className="font-bold text-2xl text-white font-kanit">21</span>
                   <span className="text-[10px] text-[#94a3b8] uppercase tracking-wider font-medium mt-0.5">Verified</span>
@@ -186,10 +186,26 @@ export const AboutSection: React.FC = () => {
                   <span className="text-[10px] text-[#94a3b8] uppercase tracking-wider font-medium mt-0.5">Honors</span>
                 </div>
               </div>
+
+              {/* Issuing Organizations Breakdown */}
+              <div className="grid grid-cols-3 gap-2.5 w-full max-w-md">
+                <div className="px-3 py-2.5 rounded-xl bg-white/[0.025] border border-white/10 flex flex-col items-center lg:items-start">
+                  <span className="text-xs font-semibold text-[#D7E2EA]">IBM SkillsBuild</span>
+                  <span className="text-[10px] font-mono text-cyan-400 mt-0.5">08 Badges</span>
+                </div>
+                <div className="px-3 py-2.5 rounded-xl bg-white/[0.025] border border-white/10 flex flex-col items-center lg:items-start">
+                  <span className="text-xs font-semibold text-[#D7E2EA]">Cisco Academy</span>
+                  <span className="text-[10px] font-mono text-purple-400 mt-0.5">09 Badges</span>
+                </div>
+                <div className="px-3 py-2.5 rounded-xl bg-white/[0.025] border border-white/10 flex flex-col items-center lg:items-start">
+                  <span className="text-xs font-semibold text-[#D7E2EA]">Anthropic</span>
+                  <span className="text-[10px] font-mono text-pink-400 mt-0.5">04 Badges</span>
+                </div>
+              </div>
             </div>
 
-            {/* Right Column: Zero-Gravity FolderFloat */}
-            <div className="lg:col-span-7 flex items-center justify-center relative w-full pt-80 lg:pt-[340px] pb-10">
+            {/* Right Column: Zero-Gravity FolderFloat (starts open in 0G to fill space immediately) */}
+            <div className="lg:col-span-7 flex items-center justify-center relative w-full pt-72 sm:pt-72 lg:pt-[265px] pb-6">
               <FolderFloat
                 items={[
                   'Getting Started with Artificial Intelligence',
@@ -216,7 +232,9 @@ export const AboutSection: React.FC = () => {
                 ]}
                 label="Certificates"
                 sublabel="21 Verified Credentials"
-                trigger={isMobile ? 'click' : 'hover'}
+                trigger="click"
+                defaultOpen={true}
+                closeOnSelect={false}
                 physics={true}
                 drift={0.6}
                 openDuration={420}
@@ -230,7 +248,7 @@ export const AboutSection: React.FC = () => {
                 width={isMobile ? 190 : 220}
                 height={isMobile ? 140 : 154}
                 spread={isMobile ? 165 : 310}
-                lift={isMobile ? 22 : 28}
+                lift={isMobile ? 22 : 26}
               />
             </div>
           </div>
