@@ -1,14 +1,27 @@
 import React from 'react';
+import { ArrowDownRight, Download, Github, Linkedin } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import ContactButton from '../components/ContactButton';
 import TechText from '../components/TechText';
 import FadeIn from '../components/FadeIn';
+import { PROFILE_CONFIG, RESUME_CONFIG } from '../config/portfolioConfig';
 
 export const HeroSection: React.FC = () => {
   const [isTextDisplaced, setIsTextDisplaced] = React.useState(false);
 
+  const scrollToProjects = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <section className="relative w-full h-screen flex flex-col justify-between overflow-x-clip bg-[#0C0C0C] select-none">
+    <section
+      aria-label="Hero Introduction"
+      className="relative w-full h-screen min-h-[620px] flex flex-col justify-between overflow-x-clip bg-[#0C0C0C] select-none"
+    >
+      <h1 className="sr-only">
+        {PROFILE_CONFIG.name} — {PROFILE_CONFIG.title}
+      </h1>
       {/* 1. Top Area: Navbar + Layout Anchor for TechText */}
       <div className="w-full flex flex-col z-20 pointer-events-none">
         <div className="pointer-events-auto">
@@ -140,49 +153,103 @@ export const HeroSection: React.FC = () => {
       {/* 5. Floating Left & Right Flank Content (Fills empty space on desktop) */}
       <div className="absolute inset-0 pointer-events-none z-[25] flex items-center justify-between px-6 md:px-12 lg:px-16 pt-20">
         {/* Left Flank Info */}
-        <div className="hidden lg:flex flex-col gap-2.5 max-w-[280px] pointer-events-auto select-none">
+        <div className="hidden lg:flex flex-col gap-3 max-w-[290px] pointer-events-auto select-none">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-400">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-            <span>Data Science & AI</span>
+            <span>Developer &amp; Data Science</span>
           </div>
           <p className="text-sm text-[#D7E2EA] font-medium leading-relaxed">
-            Engineering deterministic network AI, verified living radar platforms, and interactive creative tech.
+            {PROFILE_CONFIG.tagline}
           </p>
-          <div className="flex items-center gap-2 text-xs font-medium text-[#D7E2EA]/70">
-            <span>📍 Pune, India</span>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#D7E2EA]/70">
+            <span>{PROFILE_CONFIG.location}</span>
             <span>•</span>
-            <span>MITAOE &apos;27</span>
+            <span>MITAOE &apos;29</span>
+            <span>•</span>
+            <span className="text-cyan-300 font-semibold">CGPA 7.98</span>
+          </div>
+
+          {/* Quick Actions: View Projects, GitHub, LinkedIn & Conditional Resume */}
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <a
+              href="#projects"
+              onClick={scrollToProjects}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-xs font-medium text-cyan-300 hover:bg-cyan-500/25 transition-colors"
+            >
+              <span>View Projects</span>
+              <ArrowDownRight className="w-3.5 h-3.5" />
+            </a>
+
+            {RESUME_CONFIG.enabled && (
+              <a
+                href={RESUME_CONFIG.url}
+                download={RESUME_CONFIG.fileName}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 text-xs font-medium text-[#D7E2EA] hover:bg-white/10 transition-colors"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>{RESUME_CONFIG.label}</span>
+              </a>
+            )}
+
+            <a
+              href={PROFILE_CONFIG.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Profile"
+              className="p-2 rounded-full bg-white/5 border border-white/10 text-[#D7E2EA]/80 hover:text-white hover:border-white/25 transition-colors"
+            >
+              <Github className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href={PROFILE_CONFIG.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
+              className="p-2 rounded-full bg-white/5 border border-white/10 text-[#D7E2EA]/80 hover:text-cyan-300 hover:border-cyan-400/35 transition-colors"
+            >
+              <Linkedin className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
 
         {/* Right Flank Info */}
         <div className="hidden lg:flex flex-col items-end gap-2.5 text-right max-w-[280px] pointer-events-auto select-none">
           <span className="text-xs font-semibold uppercase tracking-widest text-[#D7E2EA]/70">
-            Engineering Pillars
+            Focus Areas
           </span>
           <div className="flex flex-col items-end gap-1.5">
             <span className="text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#D7E2EA] backdrop-blur-sm">
-              Deterministic Network AI
+              Software Development
             </span>
             <span className="text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#D7E2EA] backdrop-blur-sm">
-              Verified Full-Stack Radar
+              AI &amp; Browser Automation
             </span>
             <span className="text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#D7E2EA] backdrop-blur-sm">
-              Interactive 3D Web & Audio
+              Data Science &amp; Analytics
             </span>
           </div>
         </div>
       </div>
 
-      {/* 4. Bottom Bar */}
-      <div className="w-full flex justify-between items-end px-6 md:px-10 pb-7 sm:pb-8 md:pb-10 z-20">
+      {/* 6. Bottom Bar */}
+      <div className="w-full flex justify-between items-end px-4 sm:px-6 md:px-10 pb-5 sm:pb-8 md:pb-10 z-20 gap-3">
         <FadeIn delay={0.35} y={20}>
-          <p className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px] text-[clamp(0.75rem,1.4vw,1.5rem)]">
-            Data Science Student{' '}
+          <p className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[130px] sm:max-w-[240px] md:max-w-[290px] text-[11px] sm:text-sm md:text-lg bg-[#0C0C0C]/70 sm:bg-transparent px-2.5 py-1 sm:p-0 rounded-lg backdrop-blur-sm sm:backdrop-blur-none">
+            Developer &amp; Data Science Student
           </p>
         </FadeIn>
 
-        <FadeIn delay={0.5} y={20}>
+        <FadeIn delay={0.5} y={20} className="flex items-center gap-2.5">
+          {RESUME_CONFIG.enabled && (
+            <a
+              href={RESUME_CONFIG.url}
+              download={RESUME_CONFIG.fileName}
+              className="lg:hidden inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 backdrop-blur-md px-3.5 py-2.5 text-[11px] uppercase tracking-wider text-[#D7E2EA] hover:bg-white/10 transition-colors"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Resume</span>
+            </a>
+          )}
           <ContactButton />
         </FadeIn>
       </div>

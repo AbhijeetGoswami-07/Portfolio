@@ -3,9 +3,13 @@ import FadeIn from '../components/FadeIn';
 import LiveProjectButton from '../components/LiveProjectButton';
 import ContactButton from '../components/ContactButton';
 import CardSwap, { Card } from '../components/CardSwap';
+import { PROFILE_CONFIG, RESUME_CONFIG } from '../config/portfolioConfig';
+
+type ProjectStatus = 'Completed' | 'Prototype' | 'In Progress';
 
 interface MoreProjectItem {
   name: string;
+  status: ProjectStatus;
   description: string;
   link?: string;
 }
@@ -13,8 +17,9 @@ interface MoreProjectItem {
 const MORE_PROJECTS: MoreProjectItem[] = [
   {
     name: 'Floating Waste Collector',
+    status: 'Prototype',
     description:
-      'Autonomous solution for water body cleanup using integrated hardware-software logic.',
+      'Autonomous water-body cleanup prototype combining embedded hardware control and surface-skimming collection logic.',
   },
 ];
 
@@ -22,8 +27,12 @@ interface SwapCardItem {
   number: string;
   name: string;
   category: string;
+  status: ProjectStatus;
   tagline: string;
   description: string;
+  problem: string;
+  solution: string;
+  contribution: string;
   techStack: string[];
   link: string;
   image: string;
@@ -45,9 +54,16 @@ const SWAP_CARDS: SwapCardItem[] = [
     number: '01',
     name: 'CampusNet',
     category: 'Full Stack',
+    status: 'Completed',
     tagline: 'Pune Student Accommodation & Living Radar',
     description:
       'Verified Pune student accommodation platform with zero brokerage. Features verified campus radius radar, transparent expense calculators, and roommate matching.',
+    problem:
+      'Students moving to Pune face unverified PG listings, brokerage fees, and scattered campus proximity info.',
+    solution:
+      'Centralizes verified accommodations within a 2 km campus radar with transparent expense calculators and roommate filters.',
+    contribution:
+      'Built the React frontend, interactive Leaflet campus map, filtering workflows, and Supabase backend integration.',
     techStack: ['React', 'Node.js', 'Supabase', 'Leaflet Map', 'Tailwind'],
     link: 'https://github.com/AbhijeetGoswami-07/CampusNet',
     image: './projects/campusnet_home.png',
@@ -73,9 +89,16 @@ const SWAP_CARDS: SwapCardItem[] = [
     number: '02',
     name: 'NetSage-AI',
     category: 'Network AI',
+    status: 'Completed',
     tagline: 'Enterprise Cisco CLI Parser & Rule Engine',
     description:
       'Evidence-backed enterprise network diagnostic assistant. Validates 10 deterministic protocol checkers (OSPF, VLAN, ARP, ACL) with real-time Cisco CLI parsing.',
+    problem:
+      'Diagnosing multi-protocol network misconfigurations across raw Cisco CLI outputs is slow and error-prone.',
+    solution:
+      'Parses Cisco IOS configs through 10 deterministic rule checkers (OSPF, VLAN, ARP, ACL) with cited evidence lines.',
+    contribution:
+      'Engineered the Python/FastAPI CLI parsing pipeline, deterministic rule checks, and diagnostic reporting UI.',
     techStack: ['Python', 'FastAPI', 'Cisco CLI', 'Deterministic AI', 'NetworkX'],
     link: 'https://github.com/AbhijeetGoswami-07/NetSage-AI',
     image: './projects/netsage_home.png',
@@ -101,9 +124,16 @@ const SWAP_CARDS: SwapCardItem[] = [
     number: '03',
     name: 'Safar and Saloon',
     category: 'Creative Tech',
+    status: 'Completed',
     tagline: 'Vintage Hi-Fi Radio & Audio Synthesis',
     description:
       'Dual-mode retro Hi-Fi radio streaming 150+ curated tracks over 10 vintage FM/AM frequencies with 60 FPS procedural perspective canvas rendering and Web Audio.',
+    problem:
+      'Standard web audio players rarely deliver tactile analog radio controls or synchronized procedural visuals.',
+    solution:
+      'Pairs 10 vintage FM/AM channels and 150+ tracks with a 60 FPS perspective canvas renderer and Web Audio API tuning.',
+    contribution:
+      'Implemented the procedural Canvas scene, Web Audio synthesis/tuning logic, and responsive dial interface.',
     techStack: ['React', 'Web Audio API', 'HTML5 Canvas', '60 FPS Physics'],
     link: 'https://github.com/AbhijeetGoswami-07/Safar-And-Saloon',
     image: './projects/safar_3.png',
@@ -129,9 +159,16 @@ const SWAP_CARDS: SwapCardItem[] = [
     number: '04',
     name: 'ReUseHub',
     category: 'Sustainable AI',
+    status: 'Completed',
     tagline: 'Circular Economy & Upcycling Platform',
     description:
       'Zero-waste circular economy platform featuring AI product material diagnostics, 5 waste prevention pathways (Repair, Upcycle, Donate), and impact tracking.',
+    problem:
+      'Reusable items frequently get discarded because owners lack structured repair, upcycling, or donation guidance.',
+    solution:
+      'Diagnoses item condition with AI analysis and guides users across five circular pathways with impact tracking.',
+    contribution:
+      'Built the TypeScript/React frontend, diagnostic workflow, Supabase data persistence, and impact dashboard.',
     techStack: ['TypeScript', 'React', 'Supabase', 'AI Diagnostics', 'Eco Engine'],
     link: 'https://github.com/AbhijeetGoswami-07/ReUseHub',
     image: './projects/reusehub_1.png',
@@ -267,10 +304,13 @@ export const ProjectsSection: React.FC = () => {
                 <div className={`absolute top-0 right-0 w-48 h-48 ${activeProject.ambientGlow} rounded-full blur-3xl pointer-events-none -mr-16 -mt-16 transition-colors duration-500`} />
 
                 {/* Top Badge & Timing Indicator */}
-                <div className="flex items-center justify-between w-full mb-3">
-                  <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 w-full mb-3">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className={`text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full ${activeProject.badgeBg} ${activeProject.badgeText} border ${activeProject.badgeBorder} transition-colors duration-300`}>
                       {activeProject.category}
+                    </span>
+                    <span className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+                      {activeProject.status}
                     </span>
                     <span className="text-xs font-mono text-[#94a3b8] font-semibold">
                       {activeProject.number} / 04
@@ -293,10 +333,27 @@ export const ProjectsSection: React.FC = () => {
                   {activeProject.tagline}
                 </p>
 
-                {/* Full Detailed Description */}
-                <p className="font-kanit font-light text-xs sm:text-sm text-[#D7E2EA]/80 leading-relaxed mb-5">
-                  {activeProject.description}
-                </p>
+                {/* Problem / Solution / Contribution Summary */}
+                <div className="w-full space-y-2 mb-5 text-xs sm:text-[13px] leading-relaxed font-kanit font-light text-[#D7E2EA]/85 border-l-2 border-white/15 pl-3.5">
+                  <p>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-cyan-400 font-semibold mr-1.5">
+                      Problem:
+                    </span>
+                    {activeProject.problem}
+                  </p>
+                  <p>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-cyan-400 font-semibold mr-1.5">
+                      Solution:
+                    </span>
+                    {activeProject.solution}
+                  </p>
+                  <p>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-cyan-400 font-semibold mr-1.5">
+                      Contribution:
+                    </span>
+                    {activeProject.contribution}
+                  </p>
+                </div>
 
                 {/* Tech Stack Pills */}
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-6">
@@ -422,7 +479,9 @@ export const ProjectsSection: React.FC = () => {
                         <div className={`relative w-full ${cardConfig.imgH} my-2.5 rounded-xl overflow-hidden border border-white/10 bg-black/60 flex-shrink-0`}>
                           <img
                             src={card.image}
-                            alt={card.name}
+                            alt={`${card.name} project preview`}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover pointer-events-none select-none transition-transform duration-700 hover:scale-105"
                             draggable={false}
                           />
@@ -479,10 +538,15 @@ export const ProjectsSection: React.FC = () => {
                 className="w-full py-6 sm:py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[rgba(215,226,234,0.15)] text-left"
               >
                 <div className="flex flex-col pr-4">
-                  <h4 className="font-medium uppercase text-[#D7E2EA] text-lg sm:text-xl md:text-2xl mb-1">
-                    {item.name}
-                  </h4>
-                  <p className="font-light text-sm sm:text-base text-[#D7E2EA] opacity-60 leading-relaxed max-w-3xl">
+                  <div className="flex flex-wrap items-center gap-2.5 mb-1">
+                    <h4 className="font-medium uppercase text-[#D7E2EA] text-lg sm:text-xl md:text-2xl">
+                      {item.name}
+                    </h4>
+                    <span className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/25">
+                      {item.status}
+                    </span>
+                  </div>
+                  <p className="font-light text-sm sm:text-base text-[#D7E2EA] opacity-75 leading-relaxed max-w-3xl">
                     {item.description}
                   </p>
                 </div>
@@ -498,44 +562,78 @@ export const ProjectsSection: React.FC = () => {
         </div>
 
         {/* Contact block (id "contact") */}
-        <div id="contact" className="w-full mt-32 pt-20 flex flex-col items-center text-center">
-          <FadeIn delay={0} y={30} className="flex flex-col items-center">
-            <div className="mb-10">
+        <div id="contact" className="w-full max-w-4xl mt-28 sm:mt-32 pt-16 sm:pt-20 flex flex-col items-center text-center">
+          <FadeIn delay={0} y={30} className="flex flex-col items-center w-full">
+            <span className="text-xs uppercase tracking-[0.22em] text-cyan-400 font-semibold font-mono mb-3">
+              Get In Touch
+            </span>
+            <h3 className="hero-heading font-black uppercase text-2xl sm:text-4xl md:text-5xl tracking-tight mb-4 max-w-2xl">
+              Have an idea? Let&apos;s build something interesting.
+            </h3>
+            <p className="font-kanit font-light text-sm sm:text-base text-[#D7E2EA]/75 max-w-xl mb-10 leading-relaxed">
+              Open to software development, data science, and AI automation internships, collaborations, and practical technology projects.
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
               <ContactButton label="Contact Me" />
+              {RESUME_CONFIG.enabled && (
+                <a
+                  href={RESUME_CONFIG.url}
+                  download={RESUME_CONFIG.fileName}
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-[#D7E2EA]/35 text-[#D7E2EA] text-sm font-kanit uppercase tracking-wider hover:bg-[#D7E2EA]/10 transition-colors"
+                >
+                  {RESUME_CONFIG.label}
+                </a>
+              )}
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs sm:text-sm font-medium uppercase tracking-widest text-[#D7E2EA]">
+            <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-8 text-xs sm:text-sm font-medium uppercase tracking-widest text-[#D7E2EA]">
               <a
-                href="mailto:abhijeetgoswami0456@gmail.com"
-                className="hover:opacity-70 transition-opacity"
+                href={`mailto:${PROFILE_CONFIG.email}`}
+                className="hover:text-cyan-400 transition-colors lowercase sm:uppercase"
               >
-                abhijeetgoswami0456@gmail.com
+                {PROFILE_CONFIG.email}
               </a>
-              <span className="opacity-30">•</span>
+              <span className="opacity-30 hidden sm:inline" aria-hidden="true">•</span>
               <a
-                href="https://github.com/AbhijeetGoswami-07"
+                href={PROFILE_CONFIG.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:opacity-70 transition-opacity"
+                className="hover:text-cyan-400 transition-colors"
               >
                 GitHub
               </a>
-              <span className="opacity-30">•</span>
+              <span className="opacity-30 hidden sm:inline" aria-hidden="true">•</span>
               <a
-                href="https://www.linkedin.com/in/abhijeet-goswami-501001392"
+                href={PROFILE_CONFIG.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:opacity-70 transition-opacity"
+                className="hover:text-cyan-400 transition-colors"
               >
                 LinkedIn
               </a>
             </div>
-
-            <p className="mt-12 text-xs text-[#D7E2EA]/40 font-light uppercase tracking-wider">
-              © 2026 Abhijeet Goswami, Pune, India
-            </p>
           </FadeIn>
         </div>
+
+        {/* Semantic Footer */}
+        <footer className="w-full max-w-6xl mt-20 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#D7E2EA]/60 font-kanit">
+          <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-3 text-center sm:text-left">
+            <span className="font-medium text-[#D7E2EA]/85 uppercase tracking-wider">
+              © {new Date().getFullYear()} {PROFILE_CONFIG.name}
+            </span>
+            <span className="hidden sm:inline opacity-40" aria-hidden="true">•</span>
+            <span>{PROFILE_CONFIG.title} • {PROFILE_CONFIG.location}</span>
+          </div>
+
+          <nav aria-label="Footer Navigation" className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 uppercase tracking-wider text-[11px]">
+            <a href="#about" className="hover:text-cyan-400 transition-colors">About</a>
+            <a href="#experience" className="hover:text-cyan-400 transition-colors">Experience</a>
+            <a href="#skills" className="hover:text-cyan-400 transition-colors">Skills</a>
+            <a href="#services" className="hover:text-cyan-400 transition-colors">What I Can Do</a>
+            <a href="#projects" className="hover:text-cyan-400 transition-colors">Projects</a>
+          </nav>
+        </footer>
       </div>
     </section>
   );

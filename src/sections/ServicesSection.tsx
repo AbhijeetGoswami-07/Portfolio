@@ -10,28 +10,27 @@ interface ServiceItem {
 const SERVICES: ServiceItem[] = [
   {
     number: '01',
-    name: 'Data Science & Analytics',
-    description: 'Transforming complex datasets into actionable precision models, predictive analytics, and automated reporting pipelines using Python and structured SQL.',
+    name: 'Web Development',
+    description:
+      'Building modern, responsive and interactive web experiences using modern frontend technologies.',
   },
   {
     number: '02',
-    name: 'Full Stack Engineering',
-    description: 'Building modern, high-performance web applications with React, TypeScript, Vite, Supabase, and Tailwind CSS with robust data synchronization and intuitive UX.',
+    name: 'AI & Automation',
+    description:
+      'Exploring AI-powered tools and automating repetitive tasks to create smarter workflows.',
   },
   {
     number: '03',
-    name: 'Network AI & Verification',
-    description: 'Designing deterministic rule checkers (OSPF, VLAN, ARP, ACL), real-time Cisco CLI parsing engines, and human-governed verification pipelines.',
+    name: 'Data Science',
+    description:
+      'Analyzing data, discovering patterns and transforming information into meaningful insights.',
   },
   {
     number: '04',
-    name: 'Creative Web & Audio Systems',
-    description: 'Developing immersive browser platforms featuring 60 FPS procedural perspective canvas rendering, Web Audio API sound synthesis, and interactive WebGL meshes.',
-  },
-  {
-    number: '05',
-    name: 'Autonomous Hardware Logic',
-    description: 'Engineering integrated hardware-software logic for autonomous water body cleanup collectors, sensor arrays, and embedded microcontrollers.',
+    name: 'Problem Solving',
+    description:
+      'Solving programming challenges and turning ideas into practical technology projects.',
   },
 ];
 
@@ -45,10 +44,10 @@ export const ServicesSection: React.FC = () => {
         {/* Section Heading */}
         <FadeIn delay={0} y={40} className="w-full">
           <span className="text-xs uppercase tracking-widest text-[#0C0C0C]/60 font-semibold mb-2 block text-center">
-            Technical Capabilities
+            Turning ideas into reality.
           </span>
-          <h2 className="text-[#0C0C0C] font-black uppercase text-center leading-none tracking-tight text-[clamp(3rem,12vw,160px)] mb-16 sm:mb-20 md:mb-28">
-            Services
+          <h2 className="text-[#0C0C0C] font-black uppercase text-center leading-none tracking-tight text-[clamp(2.5rem,8.5vw,112px)] mb-16 sm:mb-20 md:mb-28">
+            What I Can Do
           </h2>
         </FadeIn>
 
@@ -70,7 +69,7 @@ export const ServicesSection: React.FC = () => {
                 </span>
 
                 {/* Name & Description */}
-                <div className="flex flex-col gap-2 max-w-2xl">
+                <div className="flex flex-col gap-2 w-full max-w-2xl">
                   <h3 className="font-medium uppercase text-[#0C0C0C] text-[clamp(1rem,2.2vw,2.1rem)]">
                     {service.name}
                   </h3>

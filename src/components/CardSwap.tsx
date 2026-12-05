@@ -100,7 +100,7 @@ const stackBounds = ({ width, height, cardDistance, verticalDistance, depth, ske
   };
 };
 
-export const Card = forwardRef(({ customClass, className, children, ...rest }, ref) => (
+export const Card = forwardRef<HTMLDivElement, any>(({ customClass, className, children, ...rest }, ref) => (
   <div ref={ref} {...rest} className={['card-swap-card', customClass, className].filter(Boolean).join(' ')}>
     {children}
     <span className="card-swap-card-rim" aria-hidden="true" />
@@ -126,7 +126,7 @@ const ItemCard = ({ item }) => (
   </Card>
 );
 
-const CardSwap = forwardRef(
+const CardSwap = forwardRef<any, any>(
   (
     {
       items,

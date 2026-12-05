@@ -91,7 +91,7 @@ const createFrontTexture = (portrait: HTMLImageElement | null): string => {
   ctx.font = '700 22px ui-monospace, SFMono-Regular, Menlo, monospace';
   ctx.fillStyle = 'rgba(215, 226, 234, 0.85)';
   ctx.textBaseline = 'middle';
-  ctx.fillText('ENGINEER PASS • 2027', 98, 179);
+  ctx.fillText('ENGINEER PASS • 2029', 98, 179);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = 'rgba(148, 163, 184, 0.75)';
@@ -143,7 +143,7 @@ const createFrontTexture = (portrait: HTMLImageElement | null): string => {
   ctx.textAlign = 'right';
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '700 22px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('MITAOE', CARD_W - 84, CARD_H - 126);
+  ctx.fillText("MITAOE '29", CARD_W - 84, CARD_H - 126);
   ctx.restore();
 
   // Outer hairline border
@@ -276,7 +276,7 @@ const createBackTexture = (): string => {
   // Bottom bar
   ctx.fillStyle = '#E2E8F0';
   ctx.font = '700 23px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('PUNE, INDIA • MITAOE', 68, CARD_H - 84);
+  ctx.fillText("PUNE, INDIA • MITAOE '29", 68, CARD_H - 84);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = '#22d3ee';

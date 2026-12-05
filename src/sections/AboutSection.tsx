@@ -65,7 +65,7 @@ export const AboutSection: React.FC = () => {
       <div className="relative z-10 flex flex-col items-center max-w-6xl w-full mx-auto">
         <FadeIn delay={0} y={40} className="text-center mb-10 sm:mb-14">
           <span className="text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-3 block">
-            Data Science & Engineering • MITAOE Pune
+            Data Science & Engineering • MITAOE &apos;29 • CGPA 7.98
           </span>
           <h2 className="hero-heading font-black uppercase leading-none tracking-tight text-[clamp(3rem,10vw,140px)]">
             About me
@@ -118,20 +118,24 @@ export const AboutSection: React.FC = () => {
 
             {/* Academic & Experience Stats */}
             <FadeIn delay={0.2} y={25} className="w-full mt-8 sm:mt-10">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full">
-                <div className="p-5 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 w-full">
+                <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
                   <span className="font-black text-2xl sm:text-3xl text-cyan-400 font-kanit">93.6%</span>
                   <span className="text-[10px] sm:text-xs uppercase tracking-wider text-[#94a3b8] mt-1 font-medium">SSC Exam</span>
                 </div>
-                <div className="p-5 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
+                <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
                   <span className="font-black text-2xl sm:text-3xl text-purple-400 font-kanit">82.5%</span>
                   <span className="text-[10px] sm:text-xs uppercase tracking-wider text-[#94a3b8] mt-1 font-medium">HSC Science</span>
                 </div>
-                <div className="p-5 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
+                <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
+                  <span className="font-black text-2xl sm:text-3xl text-sky-400 font-kanit">7.98</span>
+                  <span className="text-[10px] sm:text-xs uppercase tracking-wider text-[#94a3b8] mt-1 font-medium">MITAOE CGPA</span>
+                </div>
+                <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
                   <span className="font-black text-2xl sm:text-3xl text-pink-400 font-kanit">282+</span>
                   <span className="text-[10px] sm:text-xs uppercase tracking-wider text-[#94a3b8] mt-1 font-medium">Activities</span>
                 </div>
-                <div className="p-5 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
+                <div className="col-span-2 sm:col-span-1 p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
                   <span className="font-black text-2xl sm:text-3xl text-emerald-400 font-kanit">5+</span>
                   <span className="text-[10px] sm:text-xs uppercase tracking-wider text-[#94a3b8] mt-1 font-medium">Projects</span>
                 </div>
@@ -182,8 +186,8 @@ export const AboutSection: React.FC = () => {
                   <span className="text-[10px] text-[#94a3b8] uppercase tracking-wider font-medium mt-0.5">Physics</span>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col items-center lg:items-start">
-                  <span className="font-bold text-2xl text-purple-400 font-kanit">MITAOE</span>
-                  <span className="text-[10px] text-[#94a3b8] uppercase tracking-wider font-medium mt-0.5">Honors</span>
+                  <span className="font-bold text-2xl text-purple-400 font-kanit">MITAOE &apos;29</span>
+                  <span className="text-[10px] text-[#94a3b8] uppercase tracking-wider font-medium mt-0.5">CGPA 7.98</span>
                 </div>
               </div>
 

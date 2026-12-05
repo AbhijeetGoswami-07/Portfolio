@@ -1,15 +1,21 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import HeroSection from './sections/HeroSection';
 import MarqueeSection from './sections/MarqueeSection';
-import AboutSection from './sections/AboutSection';
-import ExperienceSection from './sections/ExperienceSection';
-import ServicesSection from './sections/ServicesSection';
-import ProjectsSection from './sections/ProjectsSection';
+
+const AboutSection = lazy(() => import('./sections/AboutSection'));
+const ExperienceSection = lazy(() => import('./sections/ExperienceSection'));
+const SkillsSection = lazy(() => import('./sections/SkillsSection'));
+const ServicesSection = lazy(() => import('./sections/ServicesSection'));
+const ProjectsSection = lazy(() => import('./sections/ProjectsSection'));
+
+const SectionFallback: React.FC = () => (
+  <div className="w-full min-h-[240px] bg-[#0C0C0C]" aria-hidden="true" />
+);
 
 export const App: React.FC = () => {
   return (
     <main
-      className="w-full min-h-screen bg-[#0C0C0C] text-[#D7E2EA] font-kanit select-none"
+      className="w-full min-h-screen bg-[#0C0C0C] text-[#D7E2EA] font-kanit"
       style={{ overflowX: 'clip' }}
     >
       {/* 1. Hero Section with Magnet Portrait */}
@@ -18,17 +24,22 @@ export const App: React.FC = () => {
       {/* 2. Marquee Section with Project Screenshots */}
       <MarqueeSection />
 
-      {/* 3. About Section with Stats & Lanyard */}
-      <AboutSection />
+      <Suspense fallback={<SectionFallback />}>
+        {/* 3. About Section with 3D Lanyard & Verified Credentials */}
+        <AboutSection />
 
-      {/* 4. Internship Experience Section */}
-      <ExperienceSection />
+        {/* 4. Internship Experience Section */}
+        <ExperienceSection />
 
-      {/* 5. Services Section with Technical Capabilities */}
-      <ServicesSection />
+        {/* 5. Technical Skills Section */}
+        <SkillsSection />
 
-      {/* 6. Projects Section with CampusNet, NetSage-AI, Safar & Saloon */}
-      <ProjectsSection />
+        {/* 6. What I Can Do Section */}
+        <ServicesSection />
+
+        {/* 7. Projects Showcase, Contact & Footer */}
+        <ProjectsSection />
+      </Suspense>
     </main>
   );
 };

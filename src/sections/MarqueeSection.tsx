@@ -2,17 +2,19 @@ import React, { useEffect, useRef, useState } from 'react';
 
 const ROW1_IMAGES = [
   './projects/campusnet_1.png',
-  './projects/campusnet_2.png',
-  './projects/campusnet_3.png',
   './projects/netsage_1.png',
+  './projects/reusehub_1.png',
+  './projects/safar_3.png',
+  './projects/campusnet_2.png',
   './projects/netsage_2.png',
 ];
 
 const ROW2_IMAGES = [
-  './projects/netsage_3.png',
+  './projects/reusehub_2.png',
   './projects/safar_1.png',
+  './projects/campusnet_3.png',
+  './projects/netsage_3.png',
   './projects/safar_2.png',
-  './projects/safar_3.png',
 ];
 
 export const MarqueeSection: React.FC = () => {
