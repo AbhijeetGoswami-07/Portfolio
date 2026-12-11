@@ -98,7 +98,7 @@ export default function FolderFloat({
     zone: null,
     live: false
   });
-  const latest = useRef({});
+  const latest = useRef();
   latest.current = { onSelect, onOpenChange, drift, reduce: false };
   const popTimer = useRef(undefined);
   const liveTimer = useRef(undefined);
