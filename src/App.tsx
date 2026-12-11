@@ -18,26 +18,21 @@ export const App: React.FC = () => {
       className="w-full min-h-screen bg-[#0C0C0C] text-[#D7E2EA] font-kanit"
       style={{ overflowX: 'clip' }}
     >
-      {/* 1. Hero Section with Magnet Portrait */}
+
       <HeroSection />
 
-      {/* 2. Marquee Section with Project Screenshots */}
       <MarqueeSection />
 
       <Suspense fallback={<SectionFallback />}>
-        {/* 3. About Section with 3D Lanyard & Verified Credentials */}
+
         <AboutSection />
 
-        {/* 4. Internship Experience Section */}
         <ExperienceSection />
 
-        {/* 5. Technical Skills Section */}
         <SkillsSection />
 
-        {/* 6. What I Can Do Section */}
         <ServicesSection />
 
-        {/* 7. Projects Showcase, Contact & Footer */}
         <ProjectsSection />
       </Suspense>
     </main>
@@ -45,4 +40,4 @@ export const App: React.FC = () => {
 };
 
 export default App;
-// @daily-sync
+

@@ -9,10 +9,6 @@ export const PROFILE_CONFIG = {
   siteUrl: 'https://abhijeetgoswami-07.github.io/Portfolio/',
 };
 
-/**
- * Resume configuration.
- * Keep `enabled: false` until an actual PDF file is placed at `public/Abhijeet_Goswami_Resume.pdf`.
- */
 export const RESUME_CONFIG = {
   enabled: false,
   url: './Abhijeet_Goswami_Resume.pdf',
