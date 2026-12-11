@@ -68,7 +68,7 @@ export const ExperienceSection: React.FC = () => {
       className="relative w-full bg-[#0C0C0C] px-5 sm:px-8 md:px-10 pt-8 sm:pt-12 pb-20 sm:pb-24 select-none border-t border-white/10"
     >
       <div className="max-w-6xl mx-auto flex flex-col items-center">
-        {/* Section Heading */}
+
         <FadeIn delay={0} y={35} className="w-full text-center mb-12 sm:mb-16">
           <span className="text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-2 block font-mono">
             Industry & Virtual Programs • 02 Internships
@@ -81,7 +81,6 @@ export const ExperienceSection: React.FC = () => {
           </p>
         </FadeIn>
 
-        {/* 2-Column Internship Grid */}
         <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           {INTERNSHIPS.map((item, idx) => (
             <FadeIn

@@ -22,7 +22,7 @@ export const HeroSection: React.FC = () => {
       <h1 className="sr-only">
         {PROFILE_CONFIG.name} — {PROFILE_CONFIG.title}
       </h1>
-      {/* 1. Top Area: Navbar + Layout Anchor for TechText */}
+
       <div className="w-full flex flex-col z-20 pointer-events-none">
         <div className="pointer-events-auto">
           <Navbar />
@@ -36,7 +36,6 @@ export const HeroSection: React.FC = () => {
         </div>
       </div>
 
-      {/* 2. Circular Halftone Dot & Radial Glow Texture behind Portrait */}
       <div
         className="absolute left-1/2 bottom-[-4%] sm:bottom-[-3%] md:bottom-[-2%] -translate-x-1/2 pointer-events-none select-none z-[5]"
         style={{
@@ -52,7 +51,7 @@ export const HeroSection: React.FC = () => {
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
-            {/* Soft spotlight aura behind neck and shoulders */}
+
             <radialGradient id="heroBackdropGlow" cx="50%" cy="52%" r="48%">
               <stop offset="0%" stopColor="#E2E8F0" stopOpacity="0.16" />
               <stop offset="40%" stopColor="#E2E8F0" stopOpacity="0.07" />
@@ -60,7 +59,6 @@ export const HeroSection: React.FC = () => {
               <stop offset="100%" stopColor="#0C0C0C" stopOpacity="0" />
             </radialGradient>
 
-            {/* Radial mask for halftone dots */}
             <radialGradient id="halftoneAuraMask" cx="50%" cy="50%" r="49%">
               <stop offset="0%" stopColor="#ffffff" stopOpacity="0.55" />
               <stop offset="45%" stopColor="#ffffff" stopOpacity="0.35" />
@@ -72,12 +70,10 @@ export const HeroSection: React.FC = () => {
               <circle cx="300" cy="300" r="292" fill="url(#halftoneAuraMask)" />
             </mask>
 
-            {/* Fine circular halftone dot matrix */}
             <pattern id="halftoneDotGrid" width="11" height="11" patternUnits="userSpaceOnUse">
               <circle cx="5.5" cy="5.5" r="2.0" fill="#E2E8F0" />
             </pattern>
 
-            {/* Subtle fade gradient for outer circular ring */}
             <linearGradient id="haloRingStroke" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stopColor="#E2E8F0" stopOpacity="0.10" />
               <stop offset="60%" stopColor="#E2E8F0" stopOpacity="0.06" />
@@ -85,10 +81,8 @@ export const HeroSection: React.FC = () => {
             </linearGradient>
           </defs>
 
-          {/* Soft atmospheric glow */}
           <circle cx="300" cy="300" r="292" fill="url(#heroBackdropGlow)" />
 
-          {/* Halftone dot pattern inside circle */}
           <rect
             width="600"
             height="600"
@@ -96,7 +90,6 @@ export const HeroSection: React.FC = () => {
             mask="url(#halftoneCircleMask)"
           />
 
-          {/* Subtle outer circular frame ring */}
           <circle
             cx="300"
             cy="300"
@@ -107,7 +100,6 @@ export const HeroSection: React.FC = () => {
         </svg>
       </div>
 
-      {/* 3. TechText Hero Headline: Behind portrait hair at rest (z-10), elevates on top while dragging (z-30) */}
       <div
         className={`absolute inset-0 w-full h-full pointer-events-none ${
           isTextDisplaced ? 'z-30' : 'z-10'

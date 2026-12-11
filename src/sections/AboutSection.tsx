@@ -31,7 +31,7 @@ export const AboutSection: React.FC = () => {
       id="about"
       className="relative w-full bg-[#0C0C0C] flex flex-col items-center justify-center px-5 sm:px-8 md:px-10 pt-16 sm:pt-20 pb-12 sm:pb-16 overflow-hidden select-none"
     >
-      {/* Decorative 3D Corner Element 1: Top-Left Moon Icon */}
+
       <FadeIn
         delay={0.1}
         x={-80}
@@ -46,7 +46,6 @@ export const AboutSection: React.FC = () => {
         />
       </FadeIn>
 
-      {/* Decorative 3D Corner Element 2: Top-Right Lego Icon */}
       <FadeIn
         delay={0.15}
         x={80}
@@ -61,7 +60,6 @@ export const AboutSection: React.FC = () => {
         />
       </FadeIn>
 
-      {/* Central Content */}
       <div className="relative z-10 flex flex-col items-center max-w-6xl w-full mx-auto">
         <FadeIn delay={0} y={40} className="text-center mb-10 sm:mb-14">
           <span className="text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-3 block">
@@ -72,9 +70,8 @@ export const AboutSection: React.FC = () => {
           </h2>
         </FadeIn>
 
-        {/* 2-Column Responsive Grid: Interactive 3D Lanyard Card + Bio & Stats */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
-          {/* Left Column (5 cols): Interactive 3D Lanyard Badge */}
+
           <div className="lg:col-span-5 flex flex-col items-center justify-center w-full">
             <FadeIn delay={0.15} y={30} className="w-full flex flex-col items-center">
               <div className="relative w-full lg:w-[115%] lg:-ml-[7.5%] h-[450px] sm:h-[490px] md:h-[520px] select-none">
@@ -109,14 +106,12 @@ export const AboutSection: React.FC = () => {
             </FadeIn>
           </div>
 
-          {/* Right Column (7 cols): Bio, Stats, and Contact */}
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left w-full">
             <AnimatedText
               text="I am a second-year Data Science student at MIT Academy of Engineering, Alandi, Pune. Inspired by the composure of MS Dhoni, I tackle complex data, full-stack systems, and AI challenges with focus, intent, and precision. Let's build something incredible together!"
               className="text-[#D7E2EA] font-medium leading-relaxed text-[clamp(1rem,1.8vw,1.3rem)] px-2 lg:px-0"
             />
 
-            {/* Academic & Experience Stats */}
             <FadeIn delay={0.2} y={25} className="w-full mt-8 sm:mt-10">
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 w-full">
                 <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
@@ -142,7 +137,6 @@ export const AboutSection: React.FC = () => {
               </div>
             </FadeIn>
 
-            {/* Contact Button */}
             <div className="mt-8 sm:mt-10">
               <FadeIn delay={0.25} y={20}>
                 <ContactButton />
@@ -151,10 +145,9 @@ export const AboutSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Interactive Certificates Showcase: 2-Column Responsive Layout */}
         <FadeIn delay={0.25} y={25} className="w-full mt-10 sm:mt-14 pt-10 border-t border-white/10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start w-full">
-            {/* Left Column: Heading, Bio, Stats & Issuing Organizations */}
+
             <div className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left">
               <span className="text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-2 block font-mono">
                 Verified Credentials
@@ -175,7 +168,6 @@ export const AboutSection: React.FC = () => {
                 </span>
               </div>
 
-              {/* Quick credential stats strip */}
               <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-5 border-t border-white/10 w-full max-w-md mb-4">
                 <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col items-center lg:items-start">
                   <span className="font-bold text-2xl text-white font-kanit">21</span>
@@ -191,7 +183,6 @@ export const AboutSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Issuing Organizations Breakdown */}
               <div className="grid grid-cols-3 gap-2.5 w-full max-w-md">
                 <div className="px-3 py-2.5 rounded-xl bg-white/[0.025] border border-white/10 flex flex-col items-center lg:items-start">
                   <span className="text-xs font-semibold text-[#D7E2EA]">IBM SkillsBuild</span>
@@ -208,7 +199,6 @@ export const AboutSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Column: Zero-Gravity FolderFloat (starts open in 0G to fill space immediately) */}
             <div className="lg:col-span-7 flex items-center justify-center relative w-full pt-72 sm:pt-72 lg:pt-[265px] pb-6">
               <FolderFloat
                 items={[
