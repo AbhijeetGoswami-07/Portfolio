@@ -350,7 +350,7 @@ const link = (gl, fragmentSource) => {
 };
 
 const locate = (gl, program, names) => {
-  const result = {};
+  const result = ;
   for (const name of names) result[name] = gl.getUniformLocation(program, name);
   return result;
 };

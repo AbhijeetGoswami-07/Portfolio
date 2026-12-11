@@ -54,7 +54,7 @@ export const Navbar: React.FC = () => {
           aria-label="Primary Navigation"
           className="w-full flex items-center justify-between px-4 sm:px-6 md:px-10 pt-5 md:pt-8"
         >
-          {/* Desktop / Tablet horizontal nav */}
+
           <div className="hidden md:flex w-full items-center justify-between gap-4">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;

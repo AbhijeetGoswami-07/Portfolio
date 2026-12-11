@@ -168,7 +168,7 @@ export const LivingPortrait: React.FC = () => {
       }
     }
 
-    const tex: Record<string, WebGLTexture> = {};
+    const tex: Record<string, WebGLTexture> = ;
     const param = () => {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -267,7 +267,6 @@ export const LivingPortrait: React.FC = () => {
     window.addEventListener('pointerup', onRelease);
     window.addEventListener('pointercancel', onRelease);
 
-    // Contact button magnetic reaction
     document.querySelectorAll('.contact-btn').forEach((btn) => {
       btn.addEventListener('pointerenter', () => {
         poke(0.5, 0.5, 0, -0.35, 0.2);
@@ -290,7 +289,6 @@ export const LivingPortrait: React.FC = () => {
       last = now;
       if (!ready) return;
 
-      // Natural blinking
       if (!pressed && now > nextBlink && !isBlinking) {
         isBlinking = true;
         blinkEnd = now + 120;
@@ -309,7 +307,6 @@ export const LivingPortrait: React.FC = () => {
         fadeMs = 45;
       }
 
-      // Head lean toward cursor
       const tx = (pressed && brush ? brush.px * 0.16 : (pu - 0.5) * 0.015) + Math.sin(now * 0.001) * 0.0015;
       const ty = (pressed && brush ? brush.py * 0.16 : (pv - 0.46) * 0.01) + Math.sin(now * 0.0014) * 0.002;
       lvX += ((tx - leanX) * 70 - lvX * 8) * dt;
@@ -317,7 +314,6 @@ export const LivingPortrait: React.FC = () => {
       leanX += lvX * dt;
       leanY += lvY * dt;
 
-      // Wave physics steps
       simLeft += dt;
       let steps = 0;
       while (simLeft >= H && steps < 9) { step(H); simLeft -= H; steps++; }
