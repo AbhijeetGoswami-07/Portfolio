@@ -67,7 +67,7 @@ export const SkillsSection: React.FC = () => {
       className="relative w-full bg-[#0C0C0C] border-t border-white/10 px-5 sm:px-8 md:px-10 py-20 sm:py-24 select-none"
     >
       <div className="max-w-6xl mx-auto flex flex-col items-center">
-        {/* Section Heading */}
+
         <FadeIn delay={0} y={35} className="w-full text-center mb-12 sm:mb-16">
           <span className="text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-2 block font-mono">
             Technical Stack • 05 Areas
@@ -80,7 +80,6 @@ export const SkillsSection: React.FC = () => {
           </p>
         </FadeIn>
 
-        {/* Categorized Skills Grid */}
         <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {SKILL_CATEGORIES.map((category, idx) => {
             const Icon = category.icon;

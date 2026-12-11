@@ -41,7 +41,7 @@ export const ServicesSection: React.FC = () => {
       className="relative w-full bg-[#FFFFFF] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32 z-0"
     >
       <div className="max-w-5xl mx-auto flex flex-col items-center">
-        {/* Section Heading */}
+
         <FadeIn delay={0} y={40} className="w-full">
           <span className="text-xs uppercase tracking-widest text-[#0C0C0C]/60 font-semibold mb-2 block text-center">
             Turning ideas into reality.
@@ -51,7 +51,6 @@ export const ServicesSection: React.FC = () => {
           </h2>
         </FadeIn>
 
-        {/* Vertical Services List */}
         <div className="w-full flex flex-col">
           {SERVICES.map((service, index) => (
             <FadeIn

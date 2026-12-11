@@ -36,10 +36,8 @@ export const MarqueeSection: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Row 1: first 5 images tripled
   const row1Tripled = [...ROW1_IMAGES, ...ROW1_IMAGES, ...ROW1_IMAGES];
 
-  // Row 2: remaining 4 images tripled
   const row2Tripled = [...ROW2_IMAGES, ...ROW2_IMAGES, ...ROW2_IMAGES];
 
   return (
@@ -48,7 +46,7 @@ export const MarqueeSection: React.FC = () => {
       className="relative w-full bg-[#0C0C0C] pt-24 sm:pt-32 md:pt-40 pb-10 overflow-hidden select-none"
     >
       <div className="flex flex-col gap-3">
-        {/* Row 1: Moves RIGHT on scroll: translateX(offset - 200) */}
+
         <div
           className="flex gap-3 whitespace-nowrap"
           style={{

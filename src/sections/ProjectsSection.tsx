@@ -67,7 +67,7 @@ const SWAP_CARDS: SwapCardItem[] = [
     techStack: ['React', 'Node.js', 'Supabase', 'Leaflet Map', 'Tailwind'],
     link: 'https://github.com/AbhijeetGoswami-07/CampusNet',
     image: './projects/campusnet_home.png',
-    // 01 -> Sunset Orange & Amber mix (warm vibrant tech)
+
     color: '#f97316',
     titleGradient: 'bg-gradient-to-r from-orange-400 via-amber-300 to-rose-400 bg-clip-text text-transparent',
     titleColor: 'text-orange-400',
@@ -102,7 +102,7 @@ const SWAP_CARDS: SwapCardItem[] = [
     techStack: ['Python', 'FastAPI', 'Cisco CLI', 'Deterministic AI', 'NetworkX'],
     link: 'https://github.com/AbhijeetGoswami-07/NetSage-AI',
     image: './projects/netsage_home.png',
-    // 02 -> Purple (#c084fc) matching operations center
+
     color: '#c084fc',
     titleGradient: 'bg-gradient-to-r from-purple-300 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent',
     titleColor: 'text-purple-400',
@@ -137,7 +137,7 @@ const SWAP_CARDS: SwapCardItem[] = [
     techStack: ['React', 'Web Audio API', 'HTML5 Canvas', '60 FPS Physics'],
     link: 'https://github.com/AbhijeetGoswami-07/Safar-And-Saloon',
     image: './projects/safar_3.png',
-    // 03 -> Dark Espresso (warm roasted crema & caramel bronze)
+
     color: '#d4a373',
     titleGradient: 'bg-gradient-to-r from-[#fae1cd] via-[#d4a373] to-[#99582a] bg-clip-text text-transparent',
     titleColor: 'text-[#d4a373]',
@@ -172,7 +172,7 @@ const SWAP_CARDS: SwapCardItem[] = [
     techStack: ['TypeScript', 'React', 'Supabase', 'AI Diagnostics', 'Eco Engine'],
     link: 'https://github.com/AbhijeetGoswami-07/ReUseHub',
     image: './projects/reusehub_1.png',
-    // 04 -> Dark Forest Green (deep pine & radiant emerald)
+
     color: '#34d399',
     titleGradient: 'bg-gradient-to-r from-emerald-200 via-emerald-400 to-green-600 bg-clip-text text-transparent',
     titleColor: 'text-emerald-400',
@@ -210,7 +210,7 @@ export const ProjectsSection: React.FC = () => {
 
   const cardConfig = React.useMemo(() => {
     if (viewportWidth < 640) {
-      // Mobile (e.g. 375px)
+
       return {
         width: 320,
         height: 410,
@@ -227,7 +227,7 @@ export const ProjectsSection: React.FC = () => {
       };
     }
     if (viewportWidth < 1024) {
-      // Tablet (640px - 1023px)
+
       return {
         width: 480,
         height: 410,
@@ -244,7 +244,7 @@ export const ProjectsSection: React.FC = () => {
       };
     }
     if (viewportWidth < 1360) {
-      // Standard Desktop (1024px - 1359px)
+
       return {
         width: 480,
         height: 400,
@@ -260,7 +260,7 @@ export const ProjectsSection: React.FC = () => {
         pillSize: 'text-[10.5px]',
       };
     }
-    // Wide Desktop (>= 1360px)
+
     return {
       width: 550,
       height: 430,
@@ -283,11 +283,11 @@ export const ProjectsSection: React.FC = () => {
       className="relative w-full bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 z-10 px-4 sm:px-6 md:px-10 pt-6 sm:pt-8 lg:pt-10 pb-32"
     >
       <div className="max-w-7xl mx-auto flex flex-col items-center">
-        {/* 2-Column Responsive Layout: Left Project Details & Title, Right 3D CardSwap */}
+
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center mb-16 sm:mb-24">
-          {/* Left Column (5 cols on lg/xl): Project Title, Active Details & Controls */}
+
           <div className="lg:col-span-5 flex flex-col items-start text-left w-full">
-            {/* Section Heading positioned closer to top */}
+
             <FadeIn delay={0} y={20} className="w-full mb-3 sm:mb-3.5">
               <span className="text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-1 block font-mono">
                 Featured Engineering • 04 Projects
@@ -297,10 +297,9 @@ export const ProjectsSection: React.FC = () => {
               </h2>
             </FadeIn>
 
-            {/* Active Project Details Card */}
             <FadeIn delay={0.1} y={20} className="w-full">
               <div className="w-full flex flex-col items-start bg-white/[0.03] border border-white/10 rounded-3xl p-5 sm:p-6 backdrop-blur-md relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-                {/* Dynamic project ambient glow */}
+
                 <div className={`absolute top-0 right-0 w-48 h-48 ${activeProject.ambientGlow} rounded-full blur-3xl pointer-events-none -mr-16 -mt-16 transition-colors duration-500`} />
 
                 {/* Top Badge & Timing Indicator */}
