@@ -354,18 +354,6 @@ export const ProjectsSection: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Tech Stack Pills */}
-                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-6">
-                  {activeProject.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="text-[11px] sm:text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-[#D7E2EA]/80 border border-white/10 whitespace-nowrap"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
                 {/* Actions & Navigation Controls */}
                 <div className="flex flex-wrap items-center justify-between gap-3 w-full pt-4 border-t border-white/10">
                   {/* View Project Button (adapted to active project color while matching ContactButton art style) */}
