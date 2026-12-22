@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDownRight, Download, Github, Linkedin } from 'lucide-react';
+import { Download } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import ContactButton from '../components/ContactButton';
 import TechText from '../components/TechText';
@@ -8,11 +8,6 @@ import { PROFILE_CONFIG, RESUME_CONFIG } from '../config/portfolioConfig';
 
 export const HeroSection: React.FC = () => {
   const [isTextDisplaced, setIsTextDisplaced] = React.useState(false);
-
-  const scrollToProjects = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <section
@@ -140,87 +135,6 @@ export const HeroSection: React.FC = () => {
           className="h-full w-auto max-w-[92vw] object-contain object-bottom pointer-events-none select-none drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
           draggable={false}
         />
-      </div>
-
-      {/* 5. Floating Left & Right Flank Content (Fills empty space on desktop) */}
-      <div className="absolute inset-0 pointer-events-none z-[25] flex items-center justify-between px-6 md:px-12 lg:px-16 pt-20">
-        {/* Left Flank Info */}
-        <div className="hidden lg:flex flex-col gap-3 max-w-[290px] pointer-events-auto select-none">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-400">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-            <span>Developer &amp; Data Science</span>
-          </div>
-          <p className="text-sm text-[#D7E2EA] font-medium leading-relaxed">
-            {PROFILE_CONFIG.tagline}
-          </p>
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#D7E2EA]/70">
-            <span>{PROFILE_CONFIG.location}</span>
-            <span>•</span>
-            <span>MITAOE &apos;29</span>
-            <span>•</span>
-            <span className="text-cyan-300 font-semibold">CGPA 7.98</span>
-          </div>
-
-          {/* Quick Actions: View Projects, GitHub, LinkedIn & Conditional Resume */}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <a
-              href="#projects"
-              onClick={scrollToProjects}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-xs font-medium text-cyan-300 hover:bg-cyan-500/25 transition-colors"
-            >
-              <span>View Projects</span>
-              <ArrowDownRight className="w-3.5 h-3.5" />
-            </a>
-
-            {RESUME_CONFIG.enabled && (
-              <a
-                href={RESUME_CONFIG.url}
-                download={RESUME_CONFIG.fileName}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 text-xs font-medium text-[#D7E2EA] hover:bg-white/10 transition-colors"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>{RESUME_CONFIG.label}</span>
-              </a>
-            )}
-
-            <a
-              href={PROFILE_CONFIG.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub Profile"
-              className="p-2 rounded-full bg-white/5 border border-white/10 text-[#D7E2EA]/80 hover:text-white hover:border-white/25 transition-colors"
-            >
-              <Github className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href={PROFILE_CONFIG.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-              className="p-2 rounded-full bg-white/5 border border-white/10 text-[#D7E2EA]/80 hover:text-cyan-300 hover:border-cyan-400/35 transition-colors"
-            >
-              <Linkedin className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-
-        {/* Right Flank Info */}
-        <div className="hidden lg:flex flex-col items-end gap-2.5 text-right max-w-[280px] pointer-events-auto select-none">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#D7E2EA]/70">
-            Focus Areas
-          </span>
-          <div className="flex flex-col items-end gap-1.5">
-            <span className="text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#D7E2EA] backdrop-blur-sm">
-              Software Development
-            </span>
-            <span className="text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#D7E2EA] backdrop-blur-sm">
-              AI &amp; Browser Automation
-            </span>
-            <span className="text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#D7E2EA] backdrop-blur-sm">
-              Data Science &amp; Analytics
-            </span>
-          </div>
-        </div>
       </div>
 
       {/* 6. Bottom Bar */}
