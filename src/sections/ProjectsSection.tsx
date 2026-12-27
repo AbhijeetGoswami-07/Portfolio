@@ -542,7 +542,7 @@ export const ProjectsSection: React.FC = () => {
                 y={20}
                 className="w-full py-6 sm:py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[rgba(215,226,234,0.15)] text-left"
               >
-                <div className="flex flex-col pr-4">
+                <div className={`flex flex-col ${item.link ? 'pr-4' : 'w-full'}`}>
                   <div className="flex flex-wrap items-center gap-2.5 mb-1">
                     <h4 className="font-medium uppercase text-[#D7E2EA] text-lg sm:text-xl md:text-2xl">
                       {item.name}
@@ -551,7 +551,7 @@ export const ProjectsSection: React.FC = () => {
                       {item.status}
                     </span>
                   </div>
-                  <p className="font-light text-sm sm:text-base text-[#D7E2EA] opacity-75 leading-relaxed max-w-3xl">
+                  <p className={`font-light text-sm sm:text-base text-[#D7E2EA] opacity-75 leading-relaxed ${item.link ? 'max-w-3xl' : ''}`}>
                     {item.description}
                   </p>
                 </div>
