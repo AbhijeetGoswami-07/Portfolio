@@ -16,6 +16,13 @@ interface MoreProjectItem {
 
 const MORE_PROJECTS: MoreProjectItem[] = [
   {
+    name: 'VoidFiller AI',
+    status: 'Completed',
+    description:
+      'Group project — Client-side Chrome extension blending a deterministic Jev (<100ms) engine with Gemini Flash multimodal fallback and declarative JSON schemas to automate legacy portals and un-API-able web workflows.',
+    link: 'https://github.com/AbhijeetGoswami-07',
+  },
+  {
     name: 'Floating Waste Collector',
     status: 'Prototype',
     description:
@@ -186,41 +193,6 @@ const SWAP_CARDS: SwapCardItem[] = [
     buttonStyle: {
       background: 'linear-gradient(123deg, #021408 7%, #092e15 37%, #14532d 72%, #22c55e 100%)',
       boxShadow: '0px 4px 14px rgba(34, 197, 94, 0.35), inset 2px 2px 8px #14532d',
-      outline: '2px solid white',
-      outlineOffset: '-2px',
-    },
-  },
-  {
-    number: '05',
-    name: 'VoidFiller AI',
-    category: 'AI Automation',
-    status: 'Completed',
-    tagline: 'Zapier for the Un-API-able Web',
-    description:
-      'Client-side Chrome extension combining a deterministic Jev (<100ms) engine with Gemini Flash multimodal fallback to automate legacy portals, ERPs, and authenticated workflows.',
-    problem:
-      'Legacy RPA bots break on UI changes, while cloud AI agents are slow, expensive, and fail behind VPNs, 2FA, and CAPTCHAs.',
-    solution:
-      'Blends System One deterministic routing (Jev) with System Two visual fallback (Gemini Flash) inside the user’s authenticated browser tab, secured by declarative JSON schemas.',
-    contribution:
-      'Co-built the Jev + Gemini Flash hybrid execution pipeline, Chrome extension architecture, and declarative JSON schema marketplace.',
-    techStack: ['Chrome Extension', 'Jev Engine', 'Gemini Flash', 'JSON Schema', 'TypeScript'],
-    link: 'https://github.com/AbhijeetGoswami-07',
-    image: './projects/netsage_home.png',
-
-    color: '#38bdf8',
-    titleGradient: 'bg-gradient-to-r from-sky-300 via-cyan-300 to-indigo-400 bg-clip-text text-transparent',
-    titleColor: 'text-sky-400',
-    taglineColor: 'text-cyan-300',
-    badgeText: 'text-sky-400',
-    badgeBg: 'bg-sky-500/10',
-    badgeBorder: 'border-sky-500/25',
-    activeTabClass: 'bg-sky-500/15 border-sky-400 text-sky-300 shadow-[0_0_12px_rgba(56,189,248,0.25)]',
-    ambientGlow: 'bg-sky-500/15',
-    dotColor: 'bg-sky-400',
-    buttonStyle: {
-      background: 'linear-gradient(123deg, #04101e 7%, #0369a1 38%, #0284c7 70%, #38bdf8 100%)',
-      boxShadow: '0px 4px 14px rgba(56, 189, 248, 0.35), inset 2px 2px 8px #0284c7',
       outline: '2px solid white',
       outlineOffset: '-2px',
     },
