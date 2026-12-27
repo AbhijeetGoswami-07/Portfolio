@@ -239,7 +239,14 @@ export const TechText: React.FC<TechTextProps> = ({
         c.fillText(glyph.char, glyph.x, view.baseline);
         c.globalCompositeOperation = 'source-over';
       } else {
-        c.fillStyle = ink;
+        if (s.gradientColors && s.gradientColors.length === 2) {
+          const grad = c.createLinearGradient(0, view.top, 0, view.bottom);
+          grad.addColorStop(0, s.gradientColors[0]);
+          grad.addColorStop(1, s.gradientColors[1]);
+          c.fillStyle = grad;
+        } else {
+          c.fillStyle = ink;
+        }
         c.fillText(glyph.char, glyph.x, view.baseline);
       }
       return { image, left, top };

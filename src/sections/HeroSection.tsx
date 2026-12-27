@@ -107,6 +107,7 @@ export const HeroSection: React.FC = () => {
           fontSize={160}
           letterSpacing={-0.03}
           color="#E2E8F0"
+          gradientColors={['#646973', '#BBCCD7']}
           accentColor="#38bdf8"
           align="center"
           verticalAlign="top"
