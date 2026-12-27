@@ -12,6 +12,8 @@ export default {
       },
       fontFamily: {
         kanit: ["Kanit", "sans-serif"],
+        sans: ["Kanit", "sans-serif"],
+        mono: ["Kanit", "sans-serif"],
       },
     },
   },
