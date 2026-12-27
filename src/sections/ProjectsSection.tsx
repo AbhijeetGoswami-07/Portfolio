@@ -20,7 +20,6 @@ const MORE_PROJECTS: MoreProjectItem[] = [
     status: 'Completed',
     description:
       'Group project — Client-side Chrome extension blending a deterministic Jev (<100ms) engine with Gemini Flash multimodal fallback and declarative JSON schemas to automate legacy portals and un-API-able web workflows.',
-    link: 'https://github.com/AbhijeetGoswami-07',
   },
   {
     name: 'Floating Waste Collector',
