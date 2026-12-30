@@ -143,6 +143,17 @@ export const ExperienceSection: React.FC = () => {
                   </div>
                 </div>
 
+                {/* Skills Pills */}
+                <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-white/10">
+                  {item.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="text-[11px] sm:text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-[#D7E2EA]/80 border border-white/10 whitespace-nowrap"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </article>
             </FadeIn>
           ))}

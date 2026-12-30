@@ -110,6 +110,17 @@ export const SkillsSection: React.FC = () => {
                       {category.summary}
                     </p>
                   </div>
+
+                  <div className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
+                    {category.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="text-xs font-mono px-3 py-1.5 rounded-lg bg-white/[0.04] text-[#D7E2EA]/90 border border-white/10 whitespace-nowrap"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </article>
               </FadeIn>
             );
